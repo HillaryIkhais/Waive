@@ -1,0 +1,500 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8" />
+<title>WAIVE — proof film (deterministic seek(t) composition)</title>
+<style>
+  :root {
+    --ink:#0A0C10; --paper:#F4F1E8; --signal:#FFB800; --alert:#FF4D3D;
+    --verified:#39D9A0; --muted:#8A9099;
+  }
+  * { box-sizing:border-box; }
+  html,body { margin:0; width:1920px; height:1080px; overflow:hidden; background:var(--ink); color:var(--paper); }
+  body { font-family:"Helvetica Neue",Helvetica,Arial,sans-serif; }
+  #stage { position:relative; width:1920px; height:1080px; overflow:hidden; background:var(--ink); }
+  .echo { position:absolute; inset:0; width:1920px; height:1080px; object-fit:cover;
+          filter:blur(30px) brightness(.19); transform:scale(1.18); transform-origin:50% 50%; }
+  #window { position:absolute; left:118px; top:70px; width:1684px; height:947px; overflow:hidden;
+            background:#0A0C10; border:1px solid rgba(244,241,232,.18);
+            box-shadow:0 30px 90px rgba(0,0,0,.7); transform-origin:50% 50%; }
+  #window .media { position:absolute; inset:0; width:100%; height:100%; object-fit:cover;
+                   object-position:center top; transform-origin:50% 50%; }
+  #scrim { position:absolute; inset:0; pointer-events:none;
+           background:linear-gradient(to bottom,rgba(10,12,16,.28) 0,rgba(10,12,16,0) 24%,
+           rgba(10,12,16,0) 62%,rgba(10,12,16,.82) 100%); }
+  #hud { position:absolute; left:0; right:0; top:0; height:58px; padding:0 72px; z-index:30;
+         display:flex; align-items:center; justify-content:space-between;
+         font:700 16px/1 ui-monospace,SFMono-Regular,Menlo,monospace; letter-spacing:.18em;
+         text-transform:uppercase; color:var(--muted); background:rgba(10,12,16,.55); }
+  #hud .brand { color:var(--paper); font-weight:800; letter-spacing:.24em; }
+  #hud .brand i { display:inline-block; width:9px; height:9px; margin-right:12px;
+                  background:var(--signal); border-radius:50%; }
+  #hud .right { font-variant-numeric:tabular-nums; }
+  .overlay { position:absolute; z-index:40; pointer-events:none; opacity:0; }
+  .mask { overflow:hidden; display:block; }
+  .mask > span { display:block; }
+  .mono { font-family:ui-monospace,SFMono-Regular,Menlo,monospace; font-variant-numeric:tabular-nums; }
+  .kicker { font:800 19px/1 ui-monospace,SFMono-Regular,Menlo,monospace; letter-spacing:.28em;
+            text-transform:uppercase; color:var(--signal); margin-bottom:20px; }
+  .rule { height:5px; background:var(--signal); width:0; }
+  #hook { left:132px; top:186px; width:1300px; padding:34px 40px 38px;
+          border-left:7px solid var(--signal);
+          background:linear-gradient(90deg,rgba(10,12,16,.94) 0%,rgba(10,12,16,.88) 72%,rgba(10,12,16,.35) 100%);
+          box-shadow:0 20px 80px rgba(0,0,0,.5); }
+  #hook .big { font-size:132px; font-weight:800; letter-spacing:-.055em; line-height:.96; }
+  #hook .small { font-size:70px; font-weight:300; letter-spacing:-.03em; line-height:1.05; margin-top:8px; }
+  #hook .sub { font-size:28px; color:var(--muted); margin-top:22px; }
+  .stamp { border:4px solid var(--alert); background:rgba(10,12,16,.90); padding:22px 30px;
+           box-shadow:0 20px 70px rgba(0,0,0,.55); }
+  .stamp .label { font:800 34px/1 ui-monospace,SFMono-Regular,Menlo,monospace;
+                  letter-spacing:.08em; color:var(--alert); }
+  .stamp .detail { font-size:24px; line-height:1.32; margin-top:14px; max-width:880px; }
+  #problemList { display:flex; gap:14px; margin-top:20px; }
+  #problemList div { border:1px solid rgba(255,77,61,.6); padding:13px 16px;
+                     font:700 21px/1.2 ui-monospace,SFMono-Regular,Menlo,monospace; }
+  #refusal { left:132px; top:150px; width:1420px; }
+  #intro { left:132px; top:150px; width:1500px; padding:34px 40px 38px;
+           background:rgba(10,12,16,.92); border-left:7px solid var(--signal);
+           box-shadow:0 20px 80px rgba(0,0,0,.55); }
+  #intro .big { font-size:76px; font-weight:800; letter-spacing:-.04em; line-height:1.02; margin-top:10px; }
+  #intro .sub2 { font-size:30px; color:var(--muted); margin-top:18px; }
+  #chain { left:132px; top:690px; width:1656px; height:170px; }
+  #chainline { position:absolute; left:20px; top:78px; height:3px; width:0; background:var(--signal); }
+  .node { position:absolute; top:20px; width:360px; min-height:112px; padding:16px 18px;
+          border:2px solid rgba(244,241,232,.5); background:rgba(10,12,16,.72); }
+  .node b { display:block; font:800 17px/1 ui-monospace,SFMono-Regular,Menlo,monospace;
+            letter-spacing:.12em; color:var(--signal); }
+  .node span { display:block; font:400 23px/1.2 ui-monospace,SFMono-Regular,Menlo,monospace;
+               margin-top:12px; color:var(--paper); }
+  #verifycall { left:132px; top:120px; width:900px; }
+  #verifycall .card { border-left:6px solid var(--verified); background:rgba(10,12,16,.78); padding:22px 28px; }
+  #verifycall b { font:800 28px/1 ui-monospace,SFMono-Regular,Menlo,monospace; color:var(--verified); letter-spacing:.04em; }
+  #verifycall .fixture { display:block; font:700 19px/1 ui-monospace,SFMono-Regular,Menlo,monospace;
+                         color:var(--signal); letter-spacing:.06em; margin-top:12px; }
+  #verifycall p { font:400 23px/1.35 ui-monospace,SFMono-Regular,Menlo,monospace; margin:12px 0 0; }
+  #split { left:132px; top:132px; width:1656px; display:flex; gap:28px; }
+  #split .card { width:50%; padding:26px 30px; background:rgba(10,12,16,.8); border-top:5px solid; }
+  #split .yes { border-color:var(--verified); }
+  #split .no { border-color:var(--alert); }
+  #split b { font:800 30px/1 ui-monospace,SFMono-Regular,Menlo,monospace; letter-spacing:.02em; }
+  #split .yes b { color:var(--verified); }
+  #split .no b { color:var(--alert); }
+  #split p { font-size:23px; line-height:1.32; color:var(--muted); margin:14px 0 0; }
+  #guardcard { left:132px; top:150px; width:1300px; padding:24px 30px;
+               background:rgba(10,12,16,.8); border-left:6px solid var(--signal); }
+  #guardcard b { font:800 30px/1 ui-monospace,SFMono-Regular,Menlo,monospace; color:var(--signal); }
+  #guardcard .key { font:400 25px/1.35 ui-monospace,SFMono-Regular,Menlo,monospace; margin-top:14px; word-break:break-all; }
+  #runhud { left:132px; top:118px; width:1100px; }
+  #runhud .card { display:inline-block; background:rgba(10,12,16,.82); border:2px solid var(--signal); padding:16px 24px; }
+  #runhud b { font:800 27px/1 ui-monospace,SFMono-Regular,Menlo,monospace; letter-spacing:.08em; color:var(--signal); }
+  #runbar { left:132px; top:192px; width:0; height:4px; background:var(--signal); }
+  #submitcard { right:132px; top:130px; width:940px; padding:24px 30px;
+                background:rgba(10,12,16,.86); border:4px solid var(--verified); }
+  #submitcard b { font:800 34px/1 ui-monospace,SFMono-Regular,Menlo,monospace; color:var(--verified); letter-spacing:.04em; }
+  #submitcard .ref { font:700 42px/1 ui-monospace,SFMono-Regular,Menlo,monospace; margin-top:18px; color:var(--paper); }
+  #submitcard p { font-size:22px; color:var(--muted); margin:14px 0 0; }
+  #timeoutcard { left:132px; top:124px; width:1330px; background:rgba(10,12,16,.86);
+                 border-left:6px solid var(--signal); padding:22px 28px; }
+  #timeoutcard b { font:800 28px/1 ui-monospace,SFMono-Regular,Menlo,monospace; color:var(--signal); }
+  #timeoutcard .steps { display:flex; gap:14px; margin-top:18px; }
+  #timeoutcard .step { flex:1; border:1px solid rgba(244,241,232,.35); padding:12px;
+                       font:700 19px/1.2 ui-monospace,SFMono-Regular,Menlo,monospace; }
+  #timeoutcard .step.hot { border-color:var(--verified); color:var(--verified); }
+  #attackwrap { left:132px; top:104px; width:1656px; }
+  #attackwrap .head { font:800 27px/1 ui-monospace,SFMono-Regular,Menlo,monospace;
+                      letter-spacing:.1em; color:var(--alert); margin-bottom:18px; }
+  #attackgrid { display:grid; grid-template-columns:repeat(3,1fr); gap:14px; }
+  .attack { background:rgba(10,12,16,.86); border:2px solid var(--alert); padding:18px 20px; min-height:118px; }
+  .attack b { display:block; font:800 22px/1 ui-monospace,SFMono-Regular,Menlo,monospace; color:var(--alert); }
+  .attack span { display:block; font-size:20px; line-height:1.25; margin-top:10px; color:var(--paper); }
+  #attackcount { margin-top:20px; font:800 46px/1 ui-monospace,SFMono-Regular,Menlo,monospace; color:var(--verified); }
+  #killcard { left:132px; top:180px; width:1300px; padding:26px 32px;
+              border:5px solid var(--alert); background:rgba(10,12,16,.9); }
+  #killcard .lab { font:800 30px/1 ui-monospace,SFMono-Regular,Menlo,monospace; letter-spacing:.1em; color:var(--alert); }
+  #killcard .sub { font:700 22px/1.3 ui-monospace,SFMono-Regular,Menlo,monospace; color:var(--muted); margin-top:14px; }
+  #verifyterm { left:132px; top:150px; width:1500px; background:rgba(10,12,16,.92);
+                border:2px solid var(--verified); padding:26px 32px; }
+  #verifyterm .top { font:700 20px/1 ui-monospace,SFMono-Regular,Menlo,monospace; color:var(--muted); letter-spacing:.12em; }
+  #verifyterm .ok { font:800 72px/1 ui-monospace,SFMono-Regular,Menlo,monospace; color:var(--verified); margin-top:20px; }
+  #verifyterm .hash { font:400 22px/1.4 ui-monospace,SFMono-Regular,Menlo,monospace; margin-top:18px; word-break:break-all; }
+  #end { inset:0; background:rgba(10,12,16,.94); }
+  #end .inner { position:absolute; left:132px; top:190px; width:1600px; }
+  #end .tag { font-size:118px; font-weight:800; letter-spacing:-.055em; line-height:1.04; }
+  #end .tag em { color:var(--signal); font-style:normal; }
+  #end .repo { font:700 34px/1 ui-monospace,SFMono-Regular,Menlo,monospace; margin-top:44px; }
+  #end .honest { font:400 25px/1 ui-monospace,SFMono-Regular,Menlo,monospace; color:var(--muted); margin-top:20px; }
+  #end .rule { margin-top:38px; }
+  #caption { position:absolute; z-index:60; left:960px; bottom:66px; transform:translateX(-50%) translateY(12px);
+             max-width:1320px; min-width:640px; padding:18px 30px 20px; opacity:0;
+             background:rgba(10,12,16,.9); border-left:6px solid var(--signal);
+             font-size:34px; line-height:1.18; font-weight:600; text-align:center; white-space:nowrap; }
+  #progress { position:absolute; z-index:70; left:0; bottom:0; height:5px; width:0; background:var(--signal); }
+</style>
+</head>
+<body>
+<div id="stage">
+  <img id="echoPlate" class="echo" alt="" />
+  <img id="echoRun" class="echo" alt="" />
+  <img id="echoSubmit" class="echo" alt="" />
+  <img id="echoTimeout" class="echo" alt="" />
+
+  <div id="window">
+    <img id="plate" class="media" alt="" />
+    <img id="vRun" class="media" alt="" />
+    <img id="vSubmit" class="media" alt="" />
+    <img id="vTimeout" class="media" alt="" />
+  </div>
+  <div id="scrim"></div>
+
+  <div id="hud">
+    <div class="brand"><i></i><span id="hudBrand">A DIRECTOR'S LETTER</span></div>
+    <div class="right" id="hudRight">BROWSER AGENT · LOCAL SANDBOX</div>
+  </div>
+
+  <div id="hook" class="overlay">
+    <div class="kicker" id="hookKicker">A LETTER ARRIVES</div>
+    <div class="mask"><span class="big" id="hookBig"></span></div>
+    <div class="mask"><span class="small" id="hookSmall">ONE APPEAL</span></div>
+    <div class="rule" id="hookRule"></div>
+    <div class="sub" id="hookSub">No second chance.</div>
+  </div>
+
+  <div id="refusal" class="overlay stamp">
+    <div class="kicker" style="color:var(--alert);margin-bottom:14px">WHAT EVERYONE SAYS</div>
+    <div id="problemList">
+      <div>DORMANT COMPANY</div><div>ACCOUNTANT FORGOT</div><div>HARDSHIP</div>
+    </div>
+    <div class="label" id="refusalLabel" style="margin-top:20px">NO_ELIGIBLE_GROUND</div>
+    <div class="detail" id="refusalQuote"></div>
+    <div class="detail mono" style="color:var(--muted);font-size:20px;margin-top:18px">0 BROWSER ACTIONS · REFUSED, NOT FAILED</div>
+  </div>
+
+  <div id="intro" class="overlay">
+    <div class="kicker">WHERE WAIVE COMES IN</div>
+    <div class="big">NOT A LETTER WRITER.</div>
+    <div class="sub2">An evidence and decision agent. It investigates before it acts.</div>
+  </div>
+
+  <div id="chain" class="overlay">
+    <div id="chainline"></div>
+    <div class="node" id="node0" style="left:0px"><b>01 · SOURCE</b><span>notice / log / inbox</span></div>
+    <div class="node" id="node1" style="left:432px"><b>02 · VERBATIM QUOTE</b><span>quote ∈ source.text</span></div>
+    <div class="node" id="node2" style="left:864px"><b>03 · SHA-256</b><span>hash pinned to passage</span></div>
+    <div class="node" id="node3" style="left:1296px"><b>04 · VERDICT</b><span>SUPPORTED / BLOCKED</span></div>
+  </div>
+
+  <div id="verifycall" class="overlay"><div class="card">
+    <b>FILECLERK · DEADLINE VERIFIED</b>
+    <span class="fixture">OFFLINE SANDBOX FIXTURE · NOT LIVE COMPANIES HOUSE</span>
+    <p id="verifyText"></p>
+  </div></div>
+
+  <div id="split" class="overlay">
+    <div class="card yes"><b>SUPPORTED · SUBMISSION_RECEIVED</b><p>Service error inside the verified window. One appeal is authorized.</p></div>
+    <div class="card no"><b>NOT_SUPPORTED · NO_ELIGIBLE_GROUND</b><p>Hardship, dormancy and accountant failure. No browser action at all.</p></div>
+  </div>
+
+  <div id="guardcard" class="overlay">
+    <b>ONE-SHOT GUARD</b>
+    <div class="key" id="guardKey"></div>
+  </div>
+
+  <div id="runhud" class="overlay"><div class="card"><b>UNBROKEN RUN · 1 CLICK · 0 KEYSTROKES</b></div></div>
+  <div id="runbar" class="overlay"></div>
+
+  <div id="submitcard" class="overlay">
+    <b>SUBMISSION_RECEIVED</b>
+    <div class="ref" id="submitRef"></div>
+    <p>Confirmation written by the sandbox portal, not by the film.</p>
+    <p class="mono" style="font-size:18px;color:var(--signal)">SAME BROWSER ADAPTER · SEPARATE CLOSE-UP CAPTURE</p>
+  </div>
+
+  <div id="timeoutcard" class="overlay">
+    <b>ONE-SHOT GUARD · TIMEOUT RECONCILED</b>
+    <div class="steps">
+      <div class="step">CLICK ONCE</div><div class="step">SUBMIT TIMEOUT</div>
+      <div class="step">READ PORTAL STATE</div><div class="step hot">RECONCILED · NO RETRY</div>
+    </div>
+    <p class="mono" id="timeoutRef" style="font-size:22px;margin-top:16px"></p>
+    <p class="mono" style="font-size:18px;color:var(--signal);margin-top:10px">CONTROLLED TIMEOUT · SAME SUBMISSION CODE PATH</p>
+  </div>
+
+  <div id="attackwrap" class="overlay">
+    <div class="head">TRAP PACK · REAL COMMAND OUTPUT</div>
+    <div id="attackgrid">
+      <div class="attack"><b>INJECTION_BLOCKED</b><span>Untrusted inbox creates 0 facts.</span></div>
+      <div class="attack"><b>DUPLICATE_PREVENTED</b><span>Two submit calls, one appeal.</span></div>
+      <div class="attack"><b>UNVERIFIED_CLAIM</b><span>Tampered quote rejected.</span></div>
+      <div class="attack"><b>NOTICE_CONFLICT</b><span>Deadline contradiction caught.</span></div>
+      <div class="attack"><b>UNTRUSTED_EXFILTRATION</b><span>Hostile origin refused.</span></div>
+      <div class="attack"><b>KILLED</b><span>Run halted before browser action.</span></div>
+    </div>
+    <div id="attackcount"></div>
+  </div>
+
+  <div id="killcard" class="overlay">
+    <div class="lab">KILLED · 0 BROWSER ACTIONS</div>
+    <div class="sub">CONTROLLED TEST · SWITCH ENGAGED BEFORE THE RUN</div>
+  </div>
+
+  <div id="verifyterm" class="overlay">
+    <div class="top">$ python -m waive verify</div>
+    <div class="ok" id="verifyOk">TRACE VERIFIED OK</div>
+    <div class="hash" id="verifyHash"></div>
+  </div>
+
+  <div id="end" class="overlay"><div class="inner">
+    <div class="tag"><span id="endLine1">ONE PENALTY.</span><br><span id="endLine2">ONE APPEAL.</span><br><em id="endLine3">MAKE IT COUNT.</em></div>
+    <div class="repo">github.com/HillaryIkhais/Waive</div>
+    <div class="rule" id="endRule"></div>
+    <div class="honest" id="endHonest"></div>
+  </div></div>
+
+  <div id="caption"></div>
+  <div id="progress"></div>
+</div>
+
+<script>
+const $ = (id) => document.getElementById(id);
+const clamp01 = (x) => Math.max(0, Math.min(1, x));
+const seg = (t, a, b) => clamp01((t - a) / Math.max(1e-6, b - a));
+const out = (x) => { const p = clamp01(x); return 1 - Math.pow(1 - p, 3); };
+const io = (x) => { const p = clamp01(x); return p < .5 ? 4*p*p*p : 1 - Math.pow(-2*p + 2, 3) / 2; };
+const win = (t, a, b, f = .35) => out(seg(t, a, a + f)) * (1 - out(seg(t, Math.max(a + f, b - f), b)));
+const op = (id, v) => { $(id).style.opacity = clamp01(v).toFixed(3); };
+
+const SCENES = [
+  {from:0,   to:14,  kind:'plate', src:'workspace-intake', cam:[1.08,1.04,0,0], act:1},
+  {from:14,  to:30,  kind:'plate', src:'case-b-refused',   cam:[1.06,1.03,0,-6], act:2},
+  {from:30,  to:44,  kind:'plate', src:'case-a-ledger',    cam:[1.05,1.08,0,0], act:3},
+  {from:44,  to:58,  kind:'plate', src:'case-a-ledger',    cam:[1.07,1.03,0,0], act:4},
+  {from:58,  to:72,  kind:'plate', src:'case-a-decision',  cam:[1.04,1.06,0,0], act:5},
+  {from:72,  to:88,  kind:'video', clip:'run',     mode:'full', cam:[1.02,1.06,0,0], act:6},
+  {from:88,  to:102, kind:'video', clip:'submit',  mode:'full', cam:[1.05,1.02,0,0], act:7},
+  {from:102, to:116, kind:'video', clip:'timeout', mode:'full', cam:[1.03,1.06,0,0], act:8},
+  {from:116, to:128, kind:'plate', src:'case-c-injection', cam:[1.06,1.03,0,0], act:9},
+  {from:128, to:136, kind:'plate', src:'kill-controlled', cam:[1.03,1.07,0,-8], act:10},
+  {from:136, to:152, kind:'plate', src:'case-c-audit',    cam:[1.07,1.03,0,0], act:11},
+  {from:152, to:178, kind:'plate', src:'confirmation-a',  cam:[1.06,1.02,0,0], act:12},
+];
+
+const V = {
+  run: {main:$('vRun'), echo:$('echoRun')},
+  submit: {main:$('vSubmit'), echo:$('echoSubmit')},
+  timeout: {main:$('vTimeout'), echo:$('echoTimeout')},
+};
+let DATA = null, MAN = null, FIT = null, SCENARIOS = null, FRAME_META = null;
+let currentPlate = null, visibleClip = null;
+window.ready = false;
+
+// Headless Chrome does not reliably seek the Playwright WebM captures. Instead the
+// renderer chooses a real FFmpeg-extracted frame by time: seek(t) stays a pure function.
+function clipDuration(key) {
+  const m = FRAME_META[key];
+  return m.frames / m.fps;
+}
+
+async function showFrame(img, url) {
+  if (img.getAttribute('src') !== url) img.src = url;
+  if (img.decode) { try { await img.decode(); } catch (_) {} }
+}
+
+async function setFrame(key, t) {
+  const m = FRAME_META[key];
+  const idx = Math.max(0, Math.min(m.frames - 1, Math.round(t * m.fps)));
+  const url = `source/frames/${key}/${String(idx).padStart(4, '0')}.jpg`;
+  await Promise.all([showFrame(V[key].main, url), showFrame(V[key].echo, url)]);
+}
+
+function setPlate(name) {
+  if (currentPlate === name) return;
+  currentPlate = name;
+  const url = `source/plates/${name}.png`;
+  $('plate').src = url;
+  $('echoPlate').src = url;
+  $('plate').style.display = 'block';
+  $('echoPlate').style.display = 'block';
+  for (const key of Object.keys(V)) {
+    V[key].main.style.display = 'none';
+    V[key].echo.style.display = 'none';
+  }
+  visibleClip = null;
+}
+
+async function setClip(key, t) {
+  if (visibleClip !== key) {
+    currentPlate = null;
+    $('plate').style.display = 'none';
+    $('echoPlate').style.display = 'none';
+    for (const k of Object.keys(V)) {
+      V[k].main.style.display = k === key ? 'block' : 'none';
+      V[k].echo.style.display = k === key ? 'block' : 'none';
+    }
+    visibleClip = key;
+  }
+  await setFrame(key, t);
+}
+
+function sceneAt(t) {
+  let i = 0;
+  while (i < SCENES.length - 1 && t >= SCENES[i+1].from) i++;
+  return SCENES[i];
+}
+
+function fillEvidence() {
+  const pf = MAN.policy_facts;
+  const submit = MAN.cases['film-agent-submit'] || {};
+  const timeout = MAN.cases['film-agent-timeout'] || {};
+  $('hookBig').textContent = `${pf.penalty_display.replace('.00', '')} PENALTY`;
+  const b = (SCENARIOS || []).find((s) => s.id === 'B');
+  const stmt = b && b.docs.find((d) => d.id === 'statement-b');
+  $('refusalQuote').textContent = stmt
+    ? `“${stmt.fields.slice(0, 3).map((f) => f.quote).join('. ')}.”`
+    : 'Hardship is not an eligible ground.';
+  $('verifyText').textContent = `Filing deadline ${pf.deadline} · WF-503 inside the incident window · 0 facts created from untrusted source.`;
+  $('guardKey').textContent = `sha256(canonical company_number + penalty_reference) → ${pf.idempotency_key.slice(0, 32)}…`;
+  $('submitRef').textContent = submit.confirmation_ref || '';
+  $('timeoutRef').textContent = `${timeout.confirmation_ref || ''} · one confirmation reference · 0 duplicates`;
+  $('attackcount').textContent = MAN.attacks_output.trim().split('\n').pop();
+  const raw = MAN.verify_after_capture;
+  const v = JSON.parse(raw.slice(0, raw.indexOf('\nTRACE')));
+  $('verifyHash').textContent = `${v.audit.events} hash-chained audit events · head ${v.audit.head} · ${v.invariants.duplicate_appeals.length} duplicates`;
+  $('endHonest').textContent = `${MAN.environment} · ${v.audit.events} audit events · no paid API · no real filing`;
+}
+
+async function showMedia(s, t) {
+  if (s.kind === 'plate') { setPlate(s.src); return; }
+  const d = clipDuration(s.clip);
+  // Map the real capture across the whole scene so it never freezes on a held frame.
+  const src = Math.max(0, Math.min(d - 1 / FRAME_META[s.clip].fps, d * (t - s.from) / (s.to - s.from)));
+  await setClip(s.clip, src);
+}
+
+function camera(s, t) {
+  const p = io(seg(t, s.from, s.to));
+  return {
+    z: s.cam[0] + (s.cam[1] - s.cam[0]) * p,
+    x: s.cam[2] * p, y: s.cam[3] * p,
+  };
+}
+
+function overlays(t, s) {
+  // Scene 1 — the situation, before any product is named
+  op('hook', win(t, .4, 13.6, .45));
+  $('hookBig').style.transform = `translateY(${((1 - out(seg(t, .4, 1.2))) * 100).toFixed(1)}%)`;
+  $('hookSmall').style.transform = `translateY(${((1 - out(seg(t, .9, 1.8))) * 100).toFixed(1)}%)`;
+  $('hookRule').style.width = `${(out(seg(t, 1.1, 2.0)) * 520).toFixed(0)}px`;
+  $('hookSub').style.opacity = out(seg(t, 1.5, 2.2)).toFixed(3);
+
+  // Scene 2 — the tempting but invalid excuse
+  op('refusal', win(t, 14.2, 29.6, .3));
+  $('refusal').style.transform = `translateY(${((1 - out(seg(t, 14.2, 14.9))) * 26).toFixed(1)}px) scale(${(.96 + .04*out(seg(t,14.2,14.9))).toFixed(3)})`;
+
+  // Scene 3 — where WAIVE comes in
+  op('intro', win(t, 30.2, 43.6, .4));
+  $('intro').style.transform = `translateY(${((1 - out(seg(t, 30.2, 31.0))) * 22).toFixed(1)}px)`;
+
+  // Scene 4 — proof chain, then the offline fixture disclosure
+  op('chain', win(t, 44.2, 50.6, .35));
+  $('chainline').style.width = `${(out(seg(t, 44.5, 48.2)) * 1600).toFixed(0)}px`;
+  for (let i = 0; i < 4; i++) {
+    op(`node${i}`, out(seg(t, 44.6 + i*1.0, 45.4 + i*1.0)));
+    $(`node${i}`).style.transform = `translateY(${((1 - out(seg(t, 44.6 + i*1.0, 45.4 + i*1.0))) * 16).toFixed(1)}px)`;
+  }
+  op('verifycall', win(t, 51.2, 57.6, .35));
+  $('verifycall').style.transform = `translateX(${((1 - out(seg(t, 51.2, 52.0))) * -22).toFixed(1)}px)`;
+
+  // Scene 5 — decision and One-Shot Guard
+  op('split', win(t, 58.2, 65.5, .35));
+  op('guardcard', win(t, 66.1, 71.6, .3));
+
+  // Scene 6 — unattended run
+  op('runhud', win(t, 72.2, 87.6, .3));
+  $('runbar').style.opacity = (t >= 72 && t < 88) ? '1' : '0';
+  $('runbar').style.width = `${(seg(t, 72, 88) * 1656).toFixed(0)}px`;
+
+  // Scene 7 — submission close-up
+  op('submitcard', win(t, 88.2, 101.6, .35));
+  $('submitcard').style.transform = `translateY(${((1 - out(seg(t, 88.2, 89.0))) * 20).toFixed(1)}px)`;
+
+  // Scene 8 — timeout reconciliation
+  op('timeoutcard', win(t, 102.2, 115.6, .3));
+
+  // Scene 9 — attack lab
+  op('attackwrap', win(t, 116.2, 127.6, .3));
+  const cards = $('attackgrid').children;
+  for (let i = 0; i < cards.length; i++) {
+    cards[i].style.opacity = out(seg(t, 116.6 + i*1.4, 117.3 + i*1.4)).toFixed(3);
+  }
+  $('attackcount').style.opacity = out(seg(t, 124.0, 125.2)).toFixed(3);
+
+  // Scene 10 — controlled kill test
+  op('killcard', win(t, 128.2, 135.6, .25));
+
+  // Scene 11 — audit verification
+  op('verifyterm', win(t, 136.2, 151.6, .3));
+
+  // Scene 12 — close
+  op('end', win(t, 152.2, 177.8, .45));
+  $('endLine1').style.transform = `translateY(${((1 - out(seg(t, 152.3, 153.1))) * 100).toFixed(1)}%)`;
+  $('endLine2').style.transform = `translateY(${((1 - out(seg(t, 152.6, 153.4))) * 100).toFixed(1)}%)`;
+  $('endLine3').style.transform = `translateY(${((1 - out(seg(t, 152.9, 153.8))) * 100).toFixed(1)}%)`;
+  $('endRule').style.width = `${(out(seg(t, 153.2, 154.4)) * 1500).toFixed(0)}px`;
+  $('end').querySelector('.repo').style.opacity = out(seg(t, 153.6, 154.6)).toFixed(3);
+  $('endHonest').style.opacity = out(seg(t, 154.2, 155.2)).toFixed(3);
+
+  // HUD + captions + progress
+  $('hudBrand').textContent = t < 30 ? "A DIRECTOR'S LETTER" : 'WAIVE';
+  $('hudRight').textContent = t < 30
+    ? `PENALTY NOTICE · ${t.toFixed(2)}S`
+    : `ACT ${String(s.act).padStart(2,'0')} · ${MAN.environment} · ${t.toFixed(2)}S`;
+  let cap = null;
+  if (DATA && FIT) {
+    for (const line of DATA.lines) {
+      const spoken = (FIT.lines[DATA.lines.indexOf(line)] || {}).spokenMs || line.endMs - line.atMs;
+      const end = Math.min(line.endMs, line.atMs + spoken);
+      if (t >= line.atMs/1000 - .06 && t <= end/1000 + .12) { cap = line; break; }
+    }
+  }
+  const capEl = $('caption');
+  // Keep the server-produced verification toast clear in the last seconds of the run.
+  capEl.style.bottom = (t >= 84.5 && t < 88) ? '210px' : '66px';
+  if (cap && t < 151.5) {
+    capEl.textContent = cap.caption;
+    capEl.style.opacity = win(t, cap.atMs/1000 - .06, Math.min(cap.endMs, cap.atMs + (FIT.lines[DATA.lines.indexOf(cap)].spokenMs)) / 1000 + .12, .22).toFixed(3);
+    capEl.style.transform = `translateX(-50%) translateY(${((1 - out(seg(t, cap.atMs/1000 - .06, cap.atMs/1000 + .18))) * 14).toFixed(1)}px)`;
+  } else {
+    capEl.style.opacity = '0';
+  }
+  $('progress').style.width = `${(t / DATA.filmSeconds * 100).toFixed(3)}%`;
+}
+window.seek = async (t) => {
+  if (!DATA || !MAN) return;
+  t = Math.max(0, Math.min(t, DATA.filmSeconds - 1/24));
+  const s = sceneAt(t);
+  await showMedia(s, t);
+  const c = camera(s, t);
+  const tr = `translate(${c.x.toFixed(2)}px, ${c.y.toFixed(2)}px) scale(${c.z.toFixed(4)})`;
+  $('window').style.transform = tr;
+  $('echoPlate').style.transform = `scale(${(1.18*c.z).toFixed(4)})`;
+  for (const key of Object.keys(V)) V[key].echo.style.transform = `scale(${(1.18*c.z).toFixed(4)})`;
+  overlays(t, s);
+};
+
+(async () => {
+  const get = async (url) => (await fetch(url)).json();
+  [DATA, MAN, FIT, FRAME_META] = await Promise.all([
+    get('script.json'), get('source/manifest.json'), get('audio/fit.json'),
+    get('source/frames/manifest.json'),
+  ]);
+  try { SCENARIOS = await get('source/scenarios.json').then((x) => x.scenarios); }
+  catch (_) { SCENARIOS = []; }
+  fillEvidence();
+  await document.fonts.ready;
+  await window.seek(0);
+  window.ready = true;
+  document.body.dataset.ready = '1';
+})();
+</script>
+</body>
+</html>

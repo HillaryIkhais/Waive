@@ -1,0 +1,28 @@
+{
+  "duration_s": 178.0,
+  "bytes": 46511100,
+  "video": [
+    {
+      "codec_name": "h264",
+      "width": 1920,
+      "height": 1080,
+      "r_frame_rate": "24/1"
+    }
+  ],
+  "audio": [
+    {
+      "codec_name": "aac",
+      "r_frame_rate": "0/0"
+    }
+  ],
+  "black_segments_over_0.5s": [],
+  "loudness": [
+    "\"input_i\" : \"-17.37\",",
+    "\"input_tp\" : \"-1.55\",",
+    "\"input_lra\" : \"13.50\","
+  ],
+  "narration_drift_ms": 0,
+  "narration_overruns": 0,
+  "attacks_line": "ATTACKS 8/8 PASS",
+  "verify_line": "TRACE VERIFIED OK"
+}

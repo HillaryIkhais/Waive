@@ -1,0 +1,14 @@
+{
+  "run": {
+    "fps": 10,
+    "frames": 148
+  },
+  "submit": {
+    "fps": 10,
+    "frames": 20
+  },
+  "timeout": {
+    "fps": 10,
+    "frames": 48
+  }
+}

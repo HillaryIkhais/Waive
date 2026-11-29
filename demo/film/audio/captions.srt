@@ -1,0 +1,48 @@
+1
+00:00:01,200 --> 00:00:07,191
+A letter. £750. One penalty.
+
+2
+00:00:14,000 --> 00:00:22,557
+One appeal · hardship is not a ground
+
+3
+00:00:30,000 --> 00:00:34,923
+The risk is wasting the only appeal
+
+4
+00:00:44,000 --> 00:00:53,033
+Evidence first · offline filing-history fixture
+
+5
+00:00:58,000 --> 00:01:04,385
+Rules decide · refusal means no browser action
+
+6
+00:01:12,000 --> 00:01:16,423
+One-Shot Guard · no duplicate submission
+
+7
+00:01:28,000 --> 00:01:35,303
+One unbroken run · no human input after the trigger
+
+8
+00:01:42,000 --> 00:01:47,306
+Real browser submission · portal-written confirmation
+
+9
+00:01:56,000 --> 00:02:02,594
+Timeout reconciled · no duplicate submission
+
+10
+00:02:10,000 --> 00:02:16,269
+8/8 Trap Pack · injection and exfiltration blocked
+
+11
+00:02:30,000 --> 00:02:36,687
+Audit chain verified · synthetic sandbox disclosed
+
+12
+00:02:46,000 --> 00:02:48,194
+One penalty. One appeal. Make it count.
+

@@ -1,0 +1,115 @@
+{
+  "voice": "Piper en_US-ryan-high (public-domain LJ Speech lineage), length-scale 0.90",
+  "totalDriftMs": 0,
+  "overruns": [],
+  "lines": [
+    {
+      "line": 0,
+      "atMs": 1200,
+      "endMs": 13200,
+      "spokenMs": 5991,
+      "scale": 0.9,
+      "overrunMs": 0,
+      "text": "It's an ordinary Tuesday. A letter arrives. Your company filed late. The penalty is seven hundred and fifty pounds."
+    },
+    {
+      "line": 1,
+      "atMs": 14000,
+      "endMs": 28800,
+      "spokenMs": 8557,
+      "scale": 0.9,
+      "overrunMs": 0,
+      "text": "You get one initial appeal. One. The instinct is to explain: dormant company, accountant forgot, hardship. None of those is an eligible ground by itself."
+    },
+    {
+      "line": 2,
+      "atMs": 30000,
+      "endMs": 42800,
+      "spokenMs": 4923,
+      "scale": 0.9,
+      "overrunMs": 0,
+      "text": "A persuasive letter can spend the only real chance you have. That is the problem WAIVE exists to solve."
+    },
+    {
+      "line": 3,
+      "atMs": 44000,
+      "endMs": 56800,
+      "spokenMs": 9033,
+      "scale": 0.9,
+      "overrunMs": 0,
+      "text": "It does not write the appeal first. It investigates. Every fact is pinned to the exact sentence it came from, and the deadline is checked against a clearly labelled offline fixture."
+    },
+    {
+      "line": 4,
+      "atMs": 58000,
+      "endMs": 70800,
+      "spokenMs": 6385,
+      "scale": 0.9,
+      "overrunMs": 0,
+      "text": "A deterministic policy decides, not a model. If the evidence is not there, WAIVE refuses with zero browser actions."
+    },
+    {
+      "line": 5,
+      "atMs": 72000,
+      "endMs": 86800,
+      "spokenMs": 4423,
+      "scale": 0.9,
+      "overrunMs": 0,
+      "text": "One key: company number plus penalty reference. One appeal. No retry gamble."
+    },
+    {
+      "line": 6,
+      "atMs": 88000,
+      "endMs": 100800,
+      "spokenMs": 7303,
+      "scale": 0.9,
+      "overrunMs": 0,
+      "text": "Here is one unattended run. One click at the start. No keyboard after that. It investigates, decides, authorizes and verifies."
+    },
+    {
+      "line": 7,
+      "atMs": 102000,
+      "endMs": 114800,
+      "spokenMs": 5306,
+      "scale": 0.9,
+      "overrunMs": 0,
+      "text": "The agent's own browser fills the form and clicks submit. The portal writes the confirmation reference. Not the film."
+    },
+    {
+      "line": 8,
+      "atMs": 116000,
+      "endMs": 128800,
+      "spokenMs": 6594,
+      "scale": 0.9,
+      "overrunMs": 0,
+      "text": "The click times out. No second click. WAIVE reads portal state, finds the appeal already received, and records one entry."
+    },
+    {
+      "line": 9,
+      "atMs": 130000,
+      "endMs": 148800,
+      "spokenMs": 6269,
+      "scale": 0.9,
+      "overrunMs": 0,
+      "text": "Then attack it. Injection, tampered quote, hostile destination, kill switch. Eight of eight trap-pack checks pass."
+    },
+    {
+      "line": 10,
+      "atMs": 150000,
+      "endMs": 164800,
+      "spokenMs": 6687,
+      "scale": 0.9,
+      "overrunMs": 0,
+      "text": "The audit chain verifies from disk. This is a local sandbox, labelled everywhere. Nothing synthetic is presented as a real filing."
+    },
+    {
+      "line": 11,
+      "atMs": 166000,
+      "endMs": 176800,
+      "spokenMs": 2194,
+      "scale": 0.9,
+      "overrunMs": 0,
+      "text": "One penalty. One appeal. Make it count."
+    }
+  ]
+}

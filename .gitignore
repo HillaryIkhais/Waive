@@ -10,3 +10,7 @@ demo/motion/out/
 demo/motion/audio/stems/
 demo/motion/audio/*.wav
 demo/motion/qa/*.png
+demo/film/out/
+demo/film/audio/stems/
+demo/film/audio/*.wav
+demo/film/source/inspect/

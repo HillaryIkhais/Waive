@@ -1,0 +1,81 @@
+{
+  "filmSeconds": 178.0,
+  "fps": 24,
+  "resolution": [1920, 1080],
+  "voice": "Piper en_US-ryan-high (public-domain LJ Speech lineage), length-scale 0.90",
+  "note": "All displayed references and counts are read from source/manifest.json by film.html, never hardcoded here.",
+  "lines": [
+    {
+      "atMs": 1200,
+      "endMs": 13200,
+      "say": "It's an ordinary Tuesday. A letter arrives. Your company filed late. The penalty is seven hundred and fifty pounds.",
+      "caption": "A letter. £750. One penalty."
+    },
+    {
+      "atMs": 14000,
+      "endMs": 28800,
+      "say": "You get one initial appeal. One. The instinct is to explain: dormant company, accountant forgot, hardship. None of those is an eligible ground by itself.",
+      "caption": "One appeal · hardship is not a ground"
+    },
+    {
+      "atMs": 30000,
+      "endMs": 42800,
+      "say": "A persuasive letter can spend the only real chance you have. That is the problem WAIVE exists to solve.",
+      "caption": "The risk is wasting the only appeal"
+    },
+    {
+      "atMs": 44000,
+      "endMs": 56800,
+      "say": "It does not write the appeal first. It investigates. Every fact is pinned to the exact sentence it came from, and the deadline is checked against a clearly labelled offline fixture.",
+      "caption": "Evidence first · offline filing-history fixture"
+    },
+    {
+      "atMs": 58000,
+      "endMs": 70800,
+      "say": "A deterministic policy decides, not a model. If the evidence is not there, WAIVE refuses with zero browser actions.",
+      "caption": "Rules decide · refusal means no browser action"
+    },
+    {
+      "atMs": 72000,
+      "endMs": 86800,
+      "say": "One key: company number plus penalty reference. One appeal. No retry gamble.",
+      "caption": "One-Shot Guard · no duplicate submission"
+    },
+    {
+      "atMs": 88000,
+      "endMs": 100800,
+      "say": "Here is one unattended run. One click at the start. No keyboard after that. It investigates, decides, authorizes and verifies.",
+      "caption": "One unbroken run · no human input after the trigger"
+    },
+    {
+      "atMs": 102000,
+      "endMs": 114800,
+      "say": "The agent's own browser fills the form and clicks submit. The portal writes the confirmation reference. Not the film.",
+      "caption": "Real browser submission · portal-written confirmation"
+    },
+    {
+      "atMs": 116000,
+      "endMs": 128800,
+      "say": "The click times out. No second click. WAIVE reads portal state, finds the appeal already received, and records one entry.",
+      "caption": "Timeout reconciled · no duplicate submission"
+    },
+    {
+      "atMs": 130000,
+      "endMs": 148800,
+      "say": "Then attack it. Injection, tampered quote, hostile destination, kill switch. Eight of eight trap-pack checks pass.",
+      "caption": "8/8 Trap Pack · injection and exfiltration blocked"
+    },
+    {
+      "atMs": 150000,
+      "endMs": 164800,
+      "say": "The audit chain verifies from disk. This is a local sandbox, labelled everywhere. Nothing synthetic is presented as a real filing.",
+      "caption": "Audit chain verified · synthetic sandbox disclosed"
+    },
+    {
+      "atMs": 166000,
+      "endMs": 176800,
+      "say": "One penalty. One appeal. Make it count.",
+      "caption": "One penalty. One appeal. Make it count."
+    }
+  ]
+}
