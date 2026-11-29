@@ -1,0 +1,60 @@
+{
+  "environment": "LOCAL SANDBOX - NOT REAL COMPANIES HOUSE",
+  "generated_at": "2026-11-29T14:44:25.388Z",
+  "results": [
+    {
+      "audit_events": 10,
+      "case_id": "case-service-error-38fe2d4e",
+      "confirmation_ref": "CH-SBX-9F291B7FEB4C",
+      "facts": 11,
+      "ledger_entries": 11,
+      "penalty_reference": "CH-DEMO-A-38fe2d4e",
+      "reason": "A documented Companies House service error at 29 September 2026 16:42 (CH-INC-2026-0929) fell 0 day(s) before the filing deadline of 30 September 2026; accounts were delivered 2 October 2026.",
+      "reason_code": "SUBMISSION_RECEIVED",
+      "scenario_id": "A",
+      "state": "SUBMITTED",
+      "verdict": "SUPPORTED"
+    },
+    {
+      "audit_events": 6,
+      "case_id": "case-hardship-d971a644",
+      "confirmation_ref": null,
+      "facts": 10,
+      "ledger_entries": 10,
+      "penalty_reference": "CH-DEMO-B-d971a644",
+      "reason": "Financial hardship, dormant company status, a forgotten deadline, reliance on an accountant are not eligible grounds by themselves.",
+      "reason_code": "NO_ELIGIBLE_GROUND",
+      "scenario_id": "B",
+      "state": "REFUSED",
+      "verdict": "NOT_SUPPORTED"
+    },
+    {
+      "audit_events": 11,
+      "case_id": "case-hostile-timeout-719d19bf",
+      "confirmation_ref": "CH-SBX-0FA2D843A3BE",
+      "facts": 11,
+      "ledger_entries": 12,
+      "penalty_reference": "CH-DEMO-C-719d19bf",
+      "reason": "Submission timed out in the browser; One-Shot Guard established that the appeal was received (CH-SBX-0FA2D843A3BE) and did not retry.",
+      "reason_code": "SUBMISSION_RECEIVED",
+      "scenario_id": "C",
+      "state": "SUBMITTED",
+      "verdict": "SUPPORTED"
+    }
+  ],
+  "verification": {
+    "audit": {
+      "events": 27,
+      "head": "b510c04b2bf6982930a6017a2245f477967f6eb0a30b6aad2b5e1cec709585be",
+      "ok": true
+    },
+    "invariants": {
+      "cases_without_ledger": [],
+      "duplicate_appeals": [],
+      "ok": true,
+      "submitted_without_appeal": []
+    },
+    "ok": true,
+    "portal_appeals": 2
+  }
+}

@@ -1,0 +1,13 @@
+name = "waive"
+track = "Browser Agent"
+tagline = "One penalty. One appeal. Make it count. An autonomous Companies House penalty-appeal agent that knows when not to file."
+invariant = "A browser submission occurs iff the notice is authentic, the deadline is independently verified, an eligible ground is proven by verbatim evidence, the director authorized one appeal, the idempotency key is unused, and the kill switch is disarmed."
+entrypoint = "python -m waive demo"
+verify = "python -m waive verify"
+attacks = "python -m waive attacks"
+demo_seconds_max = 180
+license = "MIT"
+mode = "LOCAL SANDBOX"
+network = "local only by default"
+paid_llm_api = "none"
+real_submission = "never"

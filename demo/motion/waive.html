@@ -1,0 +1,241 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8" />
+<title>WAIVE — browser-agent proof film</title>
+<style>
+  :root {
+    --ink: #0b0b0c;
+    --paper: #f5f5f2;
+    --muted: #a8a8a2;
+    --amber: #ffcc33;
+  }
+  * { box-sizing: border-box; }
+  html, body { margin: 0; width: 1280px; height: 720px; overflow: hidden; background: var(--ink); }
+  body { font-family: "Helvetica Neue", Helvetica, Arial, sans-serif; color: var(--paper); }
+  #stage { position: relative; width: 1280px; height: 720px; background: var(--ink); overflow: hidden; }
+  video {
+    position: absolute; inset: 0; width: 1280px; height: 720px;
+    object-fit: cover; object-position: center 30%; transform-origin: 50% 50%;
+  }
+  #bg { filter: blur(20px) brightness(.28); transform: scale(1.14); }
+  #fg { will-change: transform, filter, opacity; }
+  #scrim { position: absolute; inset: 0; background: rgba(11,11,12,.10); }
+  #hud {
+    position: absolute; left: 0; right: 0; top: 0; height: 54px;
+    display: flex; align-items: center; justify-content: space-between;
+    padding: 0 34px; z-index: 20; font-size: 15px; letter-spacing: .16em;
+    text-transform: uppercase; color: var(--muted);
+    background: rgba(11,11,12,.42);
+  }
+  #hud .brand { color: var(--paper); font-weight: 800; letter-spacing: .22em; }
+  #hud .brand i { display: inline-block; width: 8px; height: 8px; margin-right: 10px; background: var(--amber); border-radius: 50%; }
+  #hud .right { font-variant-numeric: tabular-nums; }
+  #hook {
+    position: absolute; left: 92px; top: 176px; z-index: 30;
+    width: 1010px; will-change: opacity;
+  }
+  .mask { overflow: hidden; display: block; }
+  .mask > span { display: block; will-change: transform; }
+  .kicker { font-size: 19px; letter-spacing: .28em; text-transform: uppercase; color: var(--amber); margin-bottom: 14px; }
+  .close { font-size: 62px; font-weight: 300; letter-spacing: -.03em; line-height: 1; }
+  .wick { font-size: 104px; font-weight: 800; letter-spacing: -.045em; line-height: 1; margin-top: 4px; }
+  .wick em { color: var(--amber); font-style: normal; }
+  #wickline { height: 5px; width: 0; background: var(--amber); margin: 18px 0 18px; }
+  .sub { font-size: 22px; color: var(--muted); letter-spacing: .01em; }
+  #callout {
+    position: absolute; z-index: 24; border: 2px solid var(--amber);
+    background: rgba(255,204,51,.045); opacity: 0; will-change: transform, opacity;
+  }
+  #callout .label {
+    position: absolute; left: -2px; top: -42px; white-space: nowrap;
+    background: var(--amber); color: var(--ink); padding: 8px 14px;
+    font-size: 21px; font-weight: 800; letter-spacing: .08em; text-transform: uppercase;
+  }
+  #caption {
+    position: absolute; z-index: 40; left: 50%; bottom: 42px; transform: translateX(-50%);
+    max-width: 1000px; min-width: 520px; padding: 16px 26px 17px;
+    background: rgba(11,11,12,.86); border-left: 5px solid var(--amber);
+    font-size: 31px; line-height: 1.16; font-weight: 600; letter-spacing: -.01em;
+    text-align: center; opacity: 0; will-change: opacity, transform;
+  }
+  #endcard {
+    position: absolute; inset: 0; z-index: 50; background: rgba(11,11,12,.90);
+    opacity: 0; will-change: opacity;
+  }
+  #endcard .inner { position: absolute; left: 92px; top: 150px; }
+  #endcard .filed { font-size: 116px; font-weight: 800; letter-spacing: -.05em; line-height: .95; overflow: hidden; }
+  #endcard .filed span { display: block; will-change: transform; }
+  #endcard .case { margin-top: 24px; font-size: 38px; color: var(--amber); font-weight: 700; letter-spacing: .04em; }
+  #endcard .detail { margin-top: 10px; font-size: 27px; color: var(--muted); }
+  #endcard .url { margin-top: 44px; font-size: 23px; color: var(--paper); letter-spacing: .04em; }
+  #endcard .rule { width: 0; height: 4px; background: var(--amber); margin-top: 16px; }
+  #progress { position: absolute; z-index: 60; left: 0; bottom: 0; height: 4px; width: 0; background: var(--amber); }
+  #timecode {
+    position: absolute; z-index: 60; right: 34px; bottom: 14px;
+    font-size: 12px; letter-spacing: .18em; color: rgba(245,245,242,.48);
+    font-variant-numeric: tabular-nums;
+  }
+</style>
+</head>
+<body>
+<div id="stage">
+  <video id="bg" src="../recording/browser-run.webm" muted playsinline preload="auto"></video>
+  <video id="fg" src="../recording/browser-run.webm" muted playsinline preload="auto"></video>
+  <div id="scrim"></div>
+
+  <div id="hud">
+    <div class="brand"><i></i>WAIVE</div>
+    <div class="right">BROWSER AGENT &nbsp;·&nbsp; SANDBOX &nbsp;·&nbsp; ONE UNBROKEN RUN</div>
+  </div>
+
+  <div id="hook">
+    <div class="kicker">COMPANIES HOUSE PENALTY APPEAL</div>
+    <div class="mask"><span class="close" id="closeLine">£750 PENALTY</span></div>
+    <div class="mask"><span class="wick" id="wickLine">WAIVE: <em>ONE SHOT</em></span></div>
+    <div id="wickbar"></div>
+    <div class="sub" id="hookSub">One appeal. Evidence decides whether it gets filed.</div>
+  </div>
+
+  <div id="callout"><div class="label" id="calloutLabel"></div></div>
+  <div id="caption"></div>
+
+  <div id="endcard">
+    <div class="inner">
+      <div class="filed"><span id="filedWord">ONE SHOT</span></div>
+      <div class="case" id="caseLine">SUBMITTED · REFUSED · RECOVERED</div>
+      <div class="detail">3 cases &nbsp;·&nbsp; 1 agent &nbsp;·&nbsp; 0 duplicates &nbsp;·&nbsp; no real filing</div>
+      <div class="url">github.com/HillaryIkhais/WAIVE</div>
+      <div class="rule" id="endRule"></div>
+      <div class="detail" id="endTrace">TRACE VERIFIED OK &nbsp;·&nbsp; NO PAID APIS &nbsp;·&nbsp; LOCAL SANDBOX</div>
+    </div>
+  </div>
+
+  <div id="progress"></div>
+  <div id="timecode"></div>
+</div>
+
+<script>
+const $ = (id) => document.getElementById(id);
+const clamp01 = (x) => Math.max(0, Math.min(1, x));
+const seg = (t, a, b) => clamp01((t - a) / Math.max(1e-6, b - a));
+const out = (x) => { const p = clamp01(x); return 1 - Math.pow(1 - p, 3); };
+const io = (x) => { const p = clamp01(x); return p < .5 ? 4*p*p*p : 1 - Math.pow(-2*p + 2, 3) / 2; };
+const win = (t, a, b, f = .35) => out(seg(t, a, a + f)) * (1 - out(seg(t, Math.max(a + f, b - f), b)));
+
+const CAM = [
+  [0, 1.030, 0, 0], [4.6, 1.020, 0, 0], [6.0, 1.060, -6, -8],
+  [10.9, 1.040, 4, 0], [16.6, 1.052, -4, 0], [22.0, 1.040, 0, 0],
+  [28.4, 1.082, 0, -14], [35.2, 1.048, 6, 0], [43.4, 1.030, 0, 0],
+  [48.0, 1.020, 0, 0], [52.0, 1.020, 0, 0]
+];
+
+let DATA = null;
+const V = [$('fg'), $('bg')];
+
+function camera(t) {
+  let i = 0;
+  while (i < CAM.length - 2 && t > CAM[i+1][0]) i++;
+  const a = CAM[i], b = CAM[i+1];
+  const p = io(seg(t, a[0], b[0]));
+  const z = Math.exp(Math.log(a[1]) * (1-p) + Math.log(b[1]) * p);
+  const punch = t > 4.6 ? .006 * Math.max(0, 1 - ((t % .638) / .18)) : 0;
+  return { z: z + punch, x: a[2]*(1-p) + b[2]*p, y: a[3]*(1-p) + b[3]*p };
+}
+
+async function seekVideo(v, t) {
+  if (Math.abs(v.currentTime - t) < .008 && !v.seeking) return;
+  await new Promise((resolve) => {
+    let done = false;
+    const finish = () => { if (!done) { done = true; v.removeEventListener('seeked', finish); resolve(); } };
+    v.addEventListener('seeked', finish, { once: true });
+    v.currentTime = t;
+    if (!v.seeking) finish();
+  });
+}
+
+window.ready = false;
+window.seek = async (t) => {
+  if (!DATA) return;
+  t = Math.max(0, Math.min(t, DATA.filmSeconds - 1/30));
+  // The first ~0.3 s of the WebM is a recorder startup frame. Skip it.
+  const start = DATA.sourceStartSeconds ?? 0.4;
+  const srcT = start + Math.min(t, DATA.sourceSeconds - start - 0.04);
+  await Promise.all(V.map((v) => seekVideo(v, srcT)));
+
+  const cam = camera(t);
+  $('fg').style.transform = `translate(${cam.x}px, ${cam.y}px) scale(${cam.z})`;
+  const sharp = out(seg(t, 3.15, 4.65));
+  const endBlur = out(seg(t, 48.0, 49.2));
+  const blur = (1 - sharp) * 15 + endBlur * 10;
+  $('fg').style.filter = `blur(${blur.toFixed(2)}px) brightness(${(.48 + .52*sharp - .18*endBlur).toFixed(3)})`;
+  $('fg').style.opacity = (1 - .45*endBlur).toFixed(3);
+  $('bg').style.filter = `blur(${(20 + endBlur*10).toFixed(1)}px) brightness(${(.28 - .08*endBlur).toFixed(2)})`;
+
+  const hookA = win(t, .15, 4.25, .35);
+  $('hook').style.opacity = hookA.toFixed(3);
+  $('closeLine').style.transform = `translateY(${((1-out(seg(t,.20,.85)))*110).toFixed(1)}%)`;
+  $('wickLine').style.transform = `translateY(${((1-out(seg(t,.48,1.25)))*110).toFixed(1)}%)`;
+  $('wickbar').style.width = `${(out(seg(t,.85,1.65))*420).toFixed(0)}px`;
+  $('hookSub').style.opacity = out(seg(t,1.20,1.85)).toFixed(3);
+  $('hookSub').style.transform = `translateY(${((1-out(seg(t,1.20,1.85)))*18).toFixed(1)}px)`;
+
+  let active = null;
+  for (const c of DATA.callouts) {
+    if (t >= c.atMs/1000 && t <= c.endMs/1000) { active = c; break; }
+  }
+  const co = $('callout');
+  if (active) {
+    const a = win(t, active.atMs/1000, active.endMs/1000, .4);
+    const p = out(seg(t, active.atMs/1000, active.atMs/1000 + .4));
+    co.style.opacity = a.toFixed(3);
+    co.style.left = active.x + 'px'; co.style.top = active.y + 'px';
+    co.style.width = (active.w * (.97 + .03*p)).toFixed(1) + 'px';
+    co.style.height = (active.h * (.97 + .03*p)).toFixed(1) + 'px';
+    co.style.transform = `translateY(${((1-p)*12).toFixed(1)}px)`;
+    $('calloutLabel').textContent = active.label;
+  } else {
+    co.style.opacity = '0';
+  }
+
+  let cap = null;
+  for (const l of DATA.lines) {
+    if (t >= l.atMs/1000 - .08 && t <= l.endMs/1000 + .12) { cap = l; break; }
+  }
+  const capEl = $('caption');
+  if (cap && t < 48.0) {
+    const a = win(t, cap.atMs/1000 - .08, cap.endMs/1000 + .12, .25);
+    const p = out(seg(t, cap.atMs/1000 - .08, cap.atMs/1000 + .17));
+    if (capEl.textContent !== cap.caption) capEl.textContent = cap.caption;
+    capEl.style.opacity = a.toFixed(3);
+    capEl.style.transform = `translate(-50%, ${((1-p)*16).toFixed(1)}px)`;
+  } else {
+    capEl.style.opacity = '0';
+  }
+
+  const endA = out(seg(t, 48.05, 49.0));
+  $('endcard').style.opacity = endA.toFixed(3);
+  $('filedWord').style.transform = `translateY(${((1-out(seg(t,48.15,48.8)))*110).toFixed(1)}%)`;
+  $('caseLine').style.opacity = out(seg(t,48.55,49.25)).toFixed(3);
+  $('caseLine').style.transform = `translateY(${((1-out(seg(t,48.55,49.25)))*24).toFixed(1)}px)`;
+  $('endRule').style.width = `${(out(seg(t,49.0,49.8))*760).toFixed(0)}px`;
+  $('endTrace').style.opacity = out(seg(t,49.4,50.1)).toFixed(3);
+
+  $('progress').style.width = `${(t/DATA.filmSeconds*100).toFixed(2)}%`;
+  $('timecode').textContent = `WAIVE / ${t.toFixed(2).padStart(5,'0')}S`;
+};
+
+(async () => {
+  DATA = await (await fetch('./script.json')).json();
+  await Promise.all(V.map((v) => new Promise((resolve) => {
+    if (v.readyState >= 2) return resolve();
+    v.addEventListener('loadeddata', resolve, { once: true });
+  })));
+  await document.fonts.ready;
+  await window.seek(0);
+  window.ready = true;
+  document.body.dataset.ready = '1';
+})();
+</script>
+</body>
+</html>

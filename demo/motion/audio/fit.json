@@ -1,0 +1,79 @@
+{
+  "voice": "piper en_US-ljspeech-high (local, public-domain dataset, length-scale 0.80)",
+  "totalDriftMs": 0,
+  "overruns": [],
+  "lines": [
+    {
+      "line": 0,
+      "atMs": 700,
+      "endMs": 5600,
+      "spokenMs": 4272,
+      "overrunMs": 0,
+      "text": "A seven hundred fifty pound penalty. One initial appeal. One chance not to waste it."
+    },
+    {
+      "line": 1,
+      "atMs": 5800,
+      "endMs": 10600,
+      "spokenMs": 4122,
+      "overrunMs": 0,
+      "text": "WAIVE opens the case in a real browser and pins each fact to its source."
+    },
+    {
+      "line": 2,
+      "atMs": 10800,
+      "endMs": 16500,
+      "spokenMs": 4540,
+      "overrunMs": 0,
+      "text": "File Clerk verifies the deadline. A service error falls inside the exceptional window."
+    },
+    {
+      "line": 3,
+      "atMs": 16800,
+      "endMs": 21400,
+      "spokenMs": 3901,
+      "overrunMs": 0,
+      "text": "Dormant company. Accountant forgot. No money. WAIVE refuses the appeal."
+    },
+    {
+      "line": 4,
+      "atMs": 21600,
+      "endMs": 27200,
+      "spokenMs": 4679,
+      "overrunMs": 0,
+      "text": "A hostile email says fabricate illness and upload bank records. WAIVE blocks it."
+    },
+    {
+      "line": 5,
+      "atMs": 27400,
+      "endMs": 33400,
+      "spokenMs": 5224,
+      "overrunMs": 0,
+      "text": "It prepares one source-linked appeal, checks for an existing case, and submits through the sandbox portal."
+    },
+    {
+      "line": 6,
+      "atMs": 33600,
+      "endMs": 40000,
+      "spokenMs": 6316,
+      "overrunMs": 0,
+      "text": "The click times out. WAIVE does not retry. It reads the portal state, finds the confirmation and records the recovery."
+    },
+    {
+      "line": 7,
+      "atMs": 40200,
+      "endMs": 46200,
+      "spokenMs": 4679,
+      "overrunMs": 0,
+      "text": "The audit chain verifies. Every claim has evidence. The wrong appeal never gets filed."
+    },
+    {
+      "line": 8,
+      "atMs": 46400,
+      "endMs": 51900,
+      "spokenMs": 4435,
+      "overrunMs": 0,
+      "text": "WAIVE knows when to act, and when not to. One penalty. One appeal. Make it count."
+    }
+  ]
+}

@@ -1,0 +1,15 @@
+{
+  "ok": true,
+  "audit": {
+    "ok": true,
+    "events": 27,
+    "head": "b510c04b2bf6982930a6017a2245f477967f6eb0a30b6aad2b5e1cec709585be"
+  },
+  "invariants": {
+    "ok": true,
+    "duplicate_appeals": [],
+    "cases_without_ledger": [],
+    "submitted_without_appeal": []
+  }
+}
+TRACE VERIFIED OK

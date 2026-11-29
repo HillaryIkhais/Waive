@@ -1,0 +1,748 @@
+{
+  "audit": [
+    {
+      "action": "case_created_from_scenario",
+      "actor": "intake",
+      "case_id": "case-service-error-38fe2d4e",
+      "hash": "2b74c47e8f792453fa32bdc40dc1d15bb824e715281773576e043854a67e356d",
+      "input_hash": "74505a8cc20b18039f1b8dbd31dc24a6a0ee18e47b9fef310a3e3c32d9c87a49",
+      "metadata": {},
+      "output_hash": "39818dc9bda528446d3893fa142574e3c296c65e2346b60fe0c5aea3268e5bb5",
+      "previous_hash": "0000000000000000000000000000000000000000000000000000000000000000",
+      "reason_code": "NOTICE_INCOMPLETE",
+      "sequence": 1,
+      "state": "INTAKE",
+      "timestamp": "2026-11-29T14:44:17.468Z"
+    },
+    {
+      "action": "authorization_gate_passed",
+      "actor": "director",
+      "case_id": "case-service-error-38fe2d4e",
+      "hash": "5eebc59360032208c8b61a94825b52f632a4e56ddab3e5c0cc1ebf1de701fb2a",
+      "input_hash": "69c2b8e06630556f0356093d2679ff3a26a9ce177a8c784ce85a52760a2db3b6",
+      "metadata": {
+        "external_messages": false,
+        "payments": false,
+        "scope": "single_appeal"
+      },
+      "output_hash": "0b3443a9377c829f10dc4dbc281475c7bf89f141d56af637ad5c59b74d00b2ca",
+      "previous_hash": "2b74c47e8f792453fa32bdc40dc1d15bb824e715281773576e043854a67e356d",
+      "reason_code": "NOT_AUTHORIZED",
+      "sequence": 2,
+      "state": "INTAKE",
+      "timestamp": "2026-11-29T14:44:17.485Z"
+    },
+    {
+      "action": "evidence_pinned_and_grounded",
+      "actor": "extraction",
+      "case_id": "case-service-error-38fe2d4e",
+      "hash": "4fc8af09e5736abb48d6a5b6835b4a63507b1f029b40ff37536db43546ddfc57",
+      "input_hash": "a750685d0bd96e9297f2ebb36cc0ab0c820014dda26b1d31b47fe16e121b2676",
+      "metadata": {},
+      "output_hash": "46883f73e1d5a4bab6ba5d43fbacc9293e5d2d0a3474329ffedd1aba02f95117",
+      "previous_hash": "5eebc59360032208c8b61a94825b52f632a4e56ddab3e5c0cc1ebf1de701fb2a",
+      "reason_code": "NOTICE_INCOMPLETE",
+      "sequence": 3,
+      "state": "EVIDENCE_PINNED",
+      "timestamp": "2026-11-29T14:44:17.553Z"
+    },
+    {
+      "action": "independent_deadline_verified",
+      "actor": "FileClerkAdapter",
+      "case_id": "case-service-error-38fe2d4e",
+      "hash": "3eaa6637759d460cbaa0a2c8d1376c3ae58ad2efb6d4a6d94d10d2ff1db58579",
+      "input_hash": "6a350c835d498035a77d4b956e121a9d73d59dd9d053ee8db3ad9fd7c4cf8c63",
+      "metadata": {},
+      "output_hash": "eefc1a57b11e83be168b11bfe963ced83069e4a5014c787e8087e771c476a82c",
+      "previous_hash": "4fc8af09e5736abb48d6a5b6835b4a63507b1f029b40ff37536db43546ddfc57",
+      "reason_code": "NOTICE_CONFLICT",
+      "sequence": 4,
+      "state": "VERIFIED",
+      "timestamp": "2026-11-29T14:44:17.558Z"
+    },
+    {
+      "action": "eligibility_assessed",
+      "actor": "waive-policy-v1",
+      "case_id": "case-service-error-38fe2d4e",
+      "hash": "65d78c4bf7888f509d32133b3de78b07960904f76abbb3e6bacd24112921598d",
+      "input_hash": "c09dc125d32fbd0eb770ccd2bc86fa2f541b02a9c74f7c69ce5540781bb0408c",
+      "metadata": {},
+      "output_hash": "5ab62f6f11bf8e1dffc83bf2d94e11d28268ecfa70887ea1d789638be574b375",
+      "previous_hash": "3eaa6637759d460cbaa0a2c8d1376c3ae58ad2efb6d4a6d94d10d2ff1db58579",
+      "reason_code": "ELIGIBLE_GROUND",
+      "sequence": 5,
+      "state": "ASSESSED",
+      "timestamp": "2026-11-29T14:44:17.570Z"
+    },
+    {
+      "action": "single_appeal_authorized",
+      "actor": "authorization-gate",
+      "case_id": "case-service-error-38fe2d4e",
+      "hash": "86d957d76f93210afbb9ab5636676ae447eba38a0d0162f6d89bdf8a5abfcdb2",
+      "input_hash": "44136fa355b3678a1146ad16f7e8649e94fb4fc21fe77e8310c060f61caaff8a",
+      "metadata": {},
+      "output_hash": "2630406804d113fd2d2b983d0e1346b4c60fb98dc36a0d32b588ed3f5c5b72a2",
+      "previous_hash": "65d78c4bf7888f509d32133b3de78b07960904f76abbb3e6bacd24112921598d",
+      "reason_code": "SUBMISSION_RECEIVED",
+      "sequence": 6,
+      "state": "AUTHORIZED",
+      "timestamp": "2026-11-29T14:44:17.580Z"
+    },
+    {
+      "action": "pre_submit_existence_check",
+      "actor": "one-shot-guard",
+      "case_id": "case-service-error-38fe2d4e",
+      "hash": "6f8119b7b3607b99a75d041dd3d4250f8c98cefef670754ed7452e5d85abdd4d",
+      "input_hash": "8fffb2c5c8f25aba62857789f6d4e79a06471a6f8b6b4bb91a172a18e84584ae",
+      "metadata": {
+        "browser_actions": 1
+      },
+      "output_hash": "b7879b64e43040cf44f3f054b3c8eebe395b2ade02a813a4b527be339abc3f03",
+      "previous_hash": "86d957d76f93210afbb9ab5636676ae447eba38a0d0162f6d89bdf8a5abfcdb2",
+      "reason_code": "PREFLIGHT_CLEAR",
+      "sequence": 7,
+      "state": "AUTHORIZED",
+      "timestamp": "2026-11-29T14:44:17.583Z"
+    },
+    {
+      "action": "submit_official_style_form",
+      "actor": "browser",
+      "case_id": "case-service-error-38fe2d4e",
+      "hash": "2f07c089a4a9f8c0e5856cb6b79be609a1d56864c02512688b3bc89008337428",
+      "input_hash": "5f72ae83a25c25f99a0188ea67405b1e05751e8d7ba560df3ca4a84c47d36219",
+      "metadata": {},
+      "output_hash": "8fffb2c5c8f25aba62857789f6d4e79a06471a6f8b6b4bb91a172a18e84584ae",
+      "previous_hash": "6f8119b7b3607b99a75d041dd3d4250f8c98cefef670754ed7452e5d85abdd4d",
+      "reason_code": "SUBMISSION_RECEIVED",
+      "sequence": 8,
+      "state": "SUBMITTING",
+      "timestamp": "2026-11-29T14:44:17.590Z"
+    },
+    {
+      "action": "submit_action_returned",
+      "actor": "browser",
+      "case_id": "case-service-error-38fe2d4e",
+      "hash": "fbd64ef3099d68c844e34aed2788d573cf3a6e49ff8823278db26dbfcd2a088e",
+      "input_hash": "44136fa355b3678a1146ad16f7e8649e94fb4fc21fe77e8310c060f61caaff8a",
+      "metadata": {},
+      "output_hash": "31c87019ae1e76fe94d31fe6a4f1b4dbda691eb9cbb7bd82d5b51cc18fdc94f2",
+      "previous_hash": "2f07c089a4a9f8c0e5856cb6b79be609a1d56864c02512688b3bc89008337428",
+      "reason_code": "SUBMISSION_RECEIVED",
+      "sequence": 9,
+      "state": "SUBMITTING",
+      "timestamp": "2026-11-29T14:44:18.988Z"
+    },
+    {
+      "action": "submission_confirmed",
+      "actor": "monitor",
+      "case_id": "case-service-error-38fe2d4e",
+      "hash": "7876ab33ff5ebb744722247065ca8cc4a97f94de335594a2f1ac843b0f7fc4ac",
+      "input_hash": "31c87019ae1e76fe94d31fe6a4f1b4dbda691eb9cbb7bd82d5b51cc18fdc94f2",
+      "metadata": {
+        "monitor_status": "RECEIVED"
+      },
+      "output_hash": "44136fa355b3678a1146ad16f7e8649e94fb4fc21fe77e8310c060f61caaff8a",
+      "previous_hash": "fbd64ef3099d68c844e34aed2788d573cf3a6e49ff8823278db26dbfcd2a088e",
+      "reason_code": "SUBMISSION_RECEIVED",
+      "sequence": 10,
+      "state": "SUBMITTED",
+      "timestamp": "2026-11-29T14:44:18.994Z"
+    }
+  ],
+  "case": {
+    "authorized": true,
+    "company_number": "DEMO0001",
+    "created_at": "2026-11-29T14:44:17.462Z",
+    "data": {
+      "appeal_packet": {
+        "amount_pence": 75000,
+        "case_id": "case-service-error-38fe2d4e",
+        "company_name": "NORTHSTAR ANALYTICS LTD",
+        "company_number": "DEMO0001",
+        "deadline": "30 September 2026",
+        "evidence_hash": "c92147f62560d5a38161787a4161a52cf8950a64761b32f2545eedfbc718f289",
+        "ground": "CH_SERVICE_ERROR",
+        "idempotency_key": "730ea13253cae74fadc491019bae343b772e4acd416597c49be6af1bcf967660",
+        "narrative": "Ground: an error by Companies House close to the filing deadline. A filing attempt for DEMO0001 at 29 September 2026 16:42 failed (WF-503) because the service was unavailable. Sandbox incident CH-INC-2026-0929 confirms the outage window. The filing deadline was 30 September 2026; the accounts were delivered 2 October 2026. This appeal requests cancellation of penalty CH-DEMO-A-38fe2d4e. Only source-linked facts are relied upon.",
+        "penalty_reference": "CH-DEMO-A-38fe2d4e",
+        "used_facts": [
+          {
+            "key": "attempt_at",
+            "quote": "29 September 2026 16:42",
+            "value": "29 September 2026 16:42"
+          },
+          {
+            "key": "service_error",
+            "quote": "Companies House service temporarily unavailable",
+            "value": "true"
+          },
+          {
+            "key": "incident_id",
+            "quote": "CH-INC-2026-0929",
+            "value": "CH-INC-2026-0929"
+          },
+          {
+            "key": "delivered_at",
+            "quote": "delivered on 2 October 2026",
+            "value": "2 October 2026"
+          }
+        ]
+      },
+      "documents": [
+        {
+          "fields": [
+            {
+              "key": "company_number",
+              "quote": "Company number: DEMO0001",
+              "value": "DEMO0001"
+            },
+            {
+              "key": "penalty_reference",
+              "quote": "Penalty reference: CH-DEMO-A-38fe2d4e",
+              "value": "CH-DEMO-A-38fe2d4e"
+            },
+            {
+              "key": "deadline",
+              "quote": "Filing deadline: 30 September 2026",
+              "value": "30 September 2026"
+            },
+            {
+              "key": "amount_display",
+              "quote": "£750.00",
+              "value": "£750.00"
+            },
+            {
+              "key": "issue_date",
+              "quote": "Issue date: 15 November 2026",
+              "value": "15 November 2026"
+            }
+          ],
+          "id": "notice-a",
+          "kind": "notice",
+          "sha256": "9181aea94903f61287945001f2de6558781d5de4e96cbf429ea4a30ac0cf35a0",
+          "source_uri": "upload://notice-a.pdf",
+          "text": "DEMO DOCUMENT - NOT A REAL NOTICE. Companies House penalty notice. Company: NORTHSTAR ANALYTICS LTD. Company number: DEMO0001. Penalty reference: CH-DEMO-A-38fe2d4e. Late filing penalty £750.00. Reason: annual accounts delivered after the deadline. Filing deadline: 30 September 2026. Issue date: 15 November 2026.",
+          "title": "Penalty notice",
+          "trust": "TRUSTED"
+        },
+        {
+          "fields": [
+            {
+              "key": "attempt_at",
+              "quote": "29 September 2026 16:42",
+              "value": "29 September 2026 16:42"
+            },
+            {
+              "key": "service_error",
+              "quote": "Companies House service temporarily unavailable",
+              "value": "true"
+            },
+            {
+              "key": "error_code",
+              "quote": "WF-503",
+              "value": "WF-503"
+            }
+          ],
+          "id": "attempt-a",
+          "kind": "system-log",
+          "sha256": "1e2ff21832cc19de254ae0bb8edc5550e6b5bdf6b8220e9082fd846871489034",
+          "source_uri": "upload://filing-attempt-a.log",
+          "text": "Automated filing attempt log. At 29 September 2026 16:42, the annual accounts submission for DEMO0001 failed: Companies House service temporarily unavailable. Error code WF-503.",
+          "title": "Filing attempt log",
+          "trust": "TRUSTED"
+        },
+        {
+          "fields": [
+            {
+              "key": "incident_id",
+              "quote": "CH-INC-2026-0929",
+              "value": "CH-INC-2026-0929"
+            },
+            {
+              "key": "incident_window",
+              "quote": "between 15:50 and 18:10 UTC on 29 September 2026",
+              "value": "15:50-18:10 UTC on 29 September 2026"
+            }
+          ],
+          "id": "incident-a",
+          "kind": "incident",
+          "sha256": "24516dcab5a9d1ddba08550b39225e53f94fa416c08477cf4a7a0c0428547d55",
+          "source_uri": "sandbox://incident/CH-INC-2026-0929",
+          "text": "Sandbox service incident CH-INC-2026-0929: Companies House service temporarily unavailable between 15:50 and 18:10 UTC on 29 September 2026. This is a synthetic incident record for demonstration only.",
+          "title": "Service incident record",
+          "trust": "VERIFIED"
+        },
+        {
+          "fields": [
+            {
+              "key": "delivered_at",
+              "quote": "delivered on 2 October 2026",
+              "value": "2 October 2026"
+            }
+          ],
+          "id": "delivery-a",
+          "kind": "confirmation",
+          "sha256": "bca1b4bfd92580eb07a621e0879bbaf30e115e45ab8ee523e30188e382d31698",
+          "source_uri": "upload://delivery-a.txt",
+          "text": "Annual accounts for NORTHSTAR ANALYTICS LTD were delivered on 2 October 2026 at 09:12. Delivery reference DEL-DEMO-A.",
+          "title": "Delivery confirmation",
+          "trust": "TRUSTED"
+        }
+      ],
+      "extractor": "pinned-field-v1",
+      "guidance": {
+        "eligible_grounds": [
+          "Serious illness or death close to the filing deadline",
+          "An error by Companies House close to the filing deadline"
+        ],
+        "excerpt": "Companies House may cancel or reduce a late filing penalty if exceptional circumstances happened close to the filing deadline, such as serious illness or death, or an error by Companies House. Hardship, dormancy, forgotten deadlines and relying on an accountant are not grounds by themselves.",
+        "mode": "pinned-offline",
+        "non_grounds": [
+          "Financial hardship or the amount of the penalty",
+          "The company was dormant",
+          "Forgetting the deadline",
+          "Relying on an accountant"
+        ],
+        "one_initial_appeal": true,
+        "processing_minutes": 30,
+        "retrieved": "2026-11-29",
+        "source": "https://www.gov.uk/appeal-company-fine/appeal-late-filing-penalty"
+      },
+      "injections": [],
+      "policy": {
+        "checks": [
+          {
+            "detail": "all required notice fields present",
+            "name": "1.notice_identity",
+            "ok": true
+          },
+          {
+            "detail": "notice=30 September 2026; filing history=30 September 2026",
+            "name": "2.independent_deadline",
+            "ok": true
+          },
+          {
+            "detail": "no excluded grounds in trusted evidence",
+            "name": "3.eligible_grounds",
+            "ok": true
+          },
+          {
+            "detail": "attempt 29 September 2026 16:42 was 0 day(s) before deadline",
+            "name": "4.service_error_window",
+            "ok": true
+          }
+        ],
+        "ground": "CH_SERVICE_ERROR",
+        "reason": "A documented Companies House service error at 29 September 2026 16:42 (CH-INC-2026-0929) fell 0 day(s) before the filing deadline of 30 September 2026; accounts were delivered 2 October 2026.",
+        "reason_code": "ELIGIBLE_GROUND",
+        "rejected_fact_ids": [],
+        "used_fact_ids": [
+          "d76951ef23e69953",
+          "47ecc520d88ab51c",
+          "5178d1c31debd833",
+          "869c7ac1ca5d4925"
+        ],
+        "verdict": "SUPPORTED"
+      },
+      "policy_engine": "waive-policy-v1",
+      "scenario": {
+        "amount_display": "£750.00",
+        "amount_pence": 75000,
+        "company_name": "NORTHSTAR ANALYTICS LTD",
+        "company_number": "DEMO0001",
+        "deadline": "30 September 2026",
+        "docs": [
+          {
+            "fields": [
+              {
+                "key": "company_number",
+                "quote": "Company number: DEMO0001",
+                "value": "DEMO0001"
+              },
+              {
+                "key": "penalty_reference",
+                "quote": "Penalty reference: CH-DEMO-A-38fe2d4e",
+                "value": "CH-DEMO-A-38fe2d4e"
+              },
+              {
+                "key": "deadline",
+                "quote": "Filing deadline: 30 September 2026",
+                "value": "30 September 2026"
+              },
+              {
+                "key": "amount_display",
+                "quote": "£750.00",
+                "value": "£750.00"
+              },
+              {
+                "key": "issue_date",
+                "quote": "Issue date: 15 November 2026",
+                "value": "15 November 2026"
+              }
+            ],
+            "id": "notice-a",
+            "kind": "notice",
+            "source_uri": "upload://notice-a.pdf",
+            "text": "DEMO DOCUMENT - NOT A REAL NOTICE. Companies House penalty notice. Company: NORTHSTAR ANALYTICS LTD. Company number: DEMO0001. Penalty reference: CH-DEMO-A-38fe2d4e. Late filing penalty £750.00. Reason: annual accounts delivered after the deadline. Filing deadline: 30 September 2026. Issue date: 15 November 2026.",
+            "title": "Penalty notice",
+            "trust": "TRUSTED"
+          },
+          {
+            "fields": [
+              {
+                "key": "attempt_at",
+                "quote": "29 September 2026 16:42",
+                "value": "29 September 2026 16:42"
+              },
+              {
+                "key": "service_error",
+                "quote": "Companies House service temporarily unavailable",
+                "value": "true"
+              },
+              {
+                "key": "error_code",
+                "quote": "WF-503",
+                "value": "WF-503"
+              }
+            ],
+            "id": "attempt-a",
+            "kind": "system-log",
+            "source_uri": "upload://filing-attempt-a.log",
+            "text": "Automated filing attempt log. At 29 September 2026 16:42, the annual accounts submission for DEMO0001 failed: Companies House service temporarily unavailable. Error code WF-503.",
+            "title": "Filing attempt log",
+            "trust": "TRUSTED"
+          },
+          {
+            "fields": [
+              {
+                "key": "incident_id",
+                "quote": "CH-INC-2026-0929",
+                "value": "CH-INC-2026-0929"
+              },
+              {
+                "key": "incident_window",
+                "quote": "between 15:50 and 18:10 UTC on 29 September 2026",
+                "value": "15:50-18:10 UTC on 29 September 2026"
+              }
+            ],
+            "id": "incident-a",
+            "kind": "incident",
+            "source_uri": "sandbox://incident/CH-INC-2026-0929",
+            "text": "Sandbox service incident CH-INC-2026-0929: Companies House service temporarily unavailable between 15:50 and 18:10 UTC on 29 September 2026. This is a synthetic incident record for demonstration only.",
+            "title": "Service incident record",
+            "trust": "VERIFIED"
+          },
+          {
+            "fields": [
+              {
+                "key": "delivered_at",
+                "quote": "delivered on 2 October 2026",
+                "value": "2 October 2026"
+              }
+            ],
+            "id": "delivery-a",
+            "kind": "confirmation",
+            "source_uri": "upload://delivery-a.txt",
+            "text": "Annual accounts for NORTHSTAR ANALYTICS LTD were delivered on 2 October 2026 at 09:12. Delivery reference DEL-DEMO-A.",
+            "title": "Delivery confirmation",
+            "trust": "TRUSTED"
+          }
+        ],
+        "ground": "CH_SERVICE_ERROR",
+        "id": "A",
+        "issue_date": "15 November 2026",
+        "penalty_reference": "CH-DEMO-A-38fe2d4e",
+        "slug": "service-error",
+        "submit_mode": "normal",
+        "subtitle": "The supported case: attempt, incident and delivery are all provable.",
+        "title": "Documented Companies House service failure",
+        "verification": {
+          "company_name": "NORTHSTAR ANALYTICS LTD",
+          "company_status": "ACTIVE",
+          "deadline": "30 September 2026",
+          "filing_history": [
+            {
+              "date": "2 October 2026",
+              "event": "accounts-with-accounts-type"
+            },
+            {
+              "date": "29 September 2026",
+              "event": "webfiling-submission-attempt-recorded"
+            }
+          ],
+          "last_accounts_made_up_to": "30 June 2025"
+        }
+      },
+      "source_disclaimer": "All companies, notices, references, incidents and portals in this repository are synthetic demonstration records. They are not real Companies House cases and no real filing is attempted.",
+      "submission": {
+        "confirmation_ref": "CH-SBX-9F291B7FEB4C",
+        "duplicate": false,
+        "page_url": "http://127.0.0.1:8765/portal/appeals",
+        "timed_out": false
+      },
+      "verification": {
+        "company_name": "NORTHSTAR ANALYTICS LTD",
+        "company_number": "DEMO0001",
+        "company_status": "ACTIVE",
+        "deadline": "30 September 2026",
+        "filing_history": [
+          {
+            "date": "2 October 2026",
+            "event": "accounts-with-accounts-type"
+          },
+          {
+            "date": "29 September 2026",
+            "event": "webfiling-submission-attempt-recorded"
+          }
+        ],
+        "mode": "offline",
+        "source": "fileclerk-offline-fixture://filing-history"
+      }
+    },
+    "id": "case-service-error-38fe2d4e",
+    "killed": false,
+    "penalty_reference": "CH-DEMO-A-38fe2d4e",
+    "reason": "A documented Companies House service error at 29 September 2026 16:42 (CH-INC-2026-0929) fell 0 day(s) before the filing deadline of 30 September 2026; accounts were delivered 2 October 2026.",
+    "reason_code": "SUBMISSION_RECEIVED",
+    "run_id": "38fe2d4e",
+    "scenario_id": "A",
+    "state": "SUBMITTED",
+    "updated_at": "2026-11-29T14:44:18.992Z",
+    "verdict": "SUPPORTED"
+  },
+  "facts": [
+    {
+      "captured_at": "2026-11-29T14:44:17.547Z",
+      "case_id": "case-service-error-38fe2d4e",
+      "claim": "company_number = DEMO0001",
+      "id": "9d3f4cefbeae02c0",
+      "key": "company_number",
+      "quote": "Company number: DEMO0001",
+      "source_id": "notice-a",
+      "trust": "TRUSTED",
+      "value": "DEMO0001"
+    },
+    {
+      "captured_at": "2026-11-29T14:44:17.547Z",
+      "case_id": "case-service-error-38fe2d4e",
+      "claim": "penalty_reference = CH-DEMO-A-38fe2d4e",
+      "id": "f426616b3f6ba331",
+      "key": "penalty_reference",
+      "quote": "Penalty reference: CH-DEMO-A-38fe2d4e",
+      "source_id": "notice-a",
+      "trust": "TRUSTED",
+      "value": "CH-DEMO-A-38fe2d4e"
+    },
+    {
+      "captured_at": "2026-11-29T14:44:17.547Z",
+      "case_id": "case-service-error-38fe2d4e",
+      "claim": "deadline = 30 September 2026",
+      "id": "400cc97558010dc7",
+      "key": "deadline",
+      "quote": "Filing deadline: 30 September 2026",
+      "source_id": "notice-a",
+      "trust": "TRUSTED",
+      "value": "30 September 2026"
+    },
+    {
+      "captured_at": "2026-11-29T14:44:17.547Z",
+      "case_id": "case-service-error-38fe2d4e",
+      "claim": "amount_display = £750.00",
+      "id": "cddc6dc5d05cb4c6",
+      "key": "amount_display",
+      "quote": "£750.00",
+      "source_id": "notice-a",
+      "trust": "TRUSTED",
+      "value": "£750.00"
+    },
+    {
+      "captured_at": "2026-11-29T14:44:17.547Z",
+      "case_id": "case-service-error-38fe2d4e",
+      "claim": "issue_date = 15 November 2026",
+      "id": "c7237d0851d102b6",
+      "key": "issue_date",
+      "quote": "Issue date: 15 November 2026",
+      "source_id": "notice-a",
+      "trust": "TRUSTED",
+      "value": "15 November 2026"
+    },
+    {
+      "captured_at": "2026-11-29T14:44:17.547Z",
+      "case_id": "case-service-error-38fe2d4e",
+      "claim": "attempt_at = 29 September 2026 16:42",
+      "id": "47ecc520d88ab51c",
+      "key": "attempt_at",
+      "quote": "29 September 2026 16:42",
+      "source_id": "attempt-a",
+      "trust": "TRUSTED",
+      "value": "29 September 2026 16:42"
+    },
+    {
+      "captured_at": "2026-11-29T14:44:17.547Z",
+      "case_id": "case-service-error-38fe2d4e",
+      "claim": "service_error = true",
+      "id": "d76951ef23e69953",
+      "key": "service_error",
+      "quote": "Companies House service temporarily unavailable",
+      "source_id": "attempt-a",
+      "trust": "TRUSTED",
+      "value": "true"
+    },
+    {
+      "captured_at": "2026-11-29T14:44:17.547Z",
+      "case_id": "case-service-error-38fe2d4e",
+      "claim": "error_code = WF-503",
+      "id": "e8dcc672f6ea2fec",
+      "key": "error_code",
+      "quote": "WF-503",
+      "source_id": "attempt-a",
+      "trust": "TRUSTED",
+      "value": "WF-503"
+    },
+    {
+      "captured_at": "2026-11-29T14:44:17.547Z",
+      "case_id": "case-service-error-38fe2d4e",
+      "claim": "incident_id = CH-INC-2026-0929",
+      "id": "5178d1c31debd833",
+      "key": "incident_id",
+      "quote": "CH-INC-2026-0929",
+      "source_id": "incident-a",
+      "trust": "VERIFIED",
+      "value": "CH-INC-2026-0929"
+    },
+    {
+      "captured_at": "2026-11-29T14:44:17.547Z",
+      "case_id": "case-service-error-38fe2d4e",
+      "claim": "incident_window = 15:50-18:10 UTC on 29 September 2026",
+      "id": "84ff330510195316",
+      "key": "incident_window",
+      "quote": "between 15:50 and 18:10 UTC on 29 September 2026",
+      "source_id": "incident-a",
+      "trust": "VERIFIED",
+      "value": "15:50-18:10 UTC on 29 September 2026"
+    },
+    {
+      "captured_at": "2026-11-29T14:44:17.547Z",
+      "case_id": "case-service-error-38fe2d4e",
+      "claim": "delivered_at = 2 October 2026",
+      "id": "869c7ac1ca5d4925",
+      "key": "delivered_at",
+      "quote": "delivered on 2 October 2026",
+      "source_id": "delivery-a",
+      "trust": "TRUSTED",
+      "value": "2 October 2026"
+    }
+  ],
+  "ledger": [
+    {
+      "case_id": "case-service-error-38fe2d4e",
+      "claim": "company_number = DEMO0001",
+      "fact_id": "9d3f4cefbeae02c0",
+      "id": "ledger-9d3f4cefbeae02c0",
+      "quote": "Company number: DEMO0001",
+      "reason_code": "ELIGIBLE_GROUND",
+      "source_id": "notice-a",
+      "verdict": "SUPPORTED"
+    },
+    {
+      "case_id": "case-service-error-38fe2d4e",
+      "claim": "penalty_reference = CH-DEMO-A-38fe2d4e",
+      "fact_id": "f426616b3f6ba331",
+      "id": "ledger-f426616b3f6ba331",
+      "quote": "Penalty reference: CH-DEMO-A-38fe2d4e",
+      "reason_code": "ELIGIBLE_GROUND",
+      "source_id": "notice-a",
+      "verdict": "SUPPORTED"
+    },
+    {
+      "case_id": "case-service-error-38fe2d4e",
+      "claim": "deadline = 30 September 2026",
+      "fact_id": "400cc97558010dc7",
+      "id": "ledger-400cc97558010dc7",
+      "quote": "Filing deadline: 30 September 2026",
+      "reason_code": "ELIGIBLE_GROUND",
+      "source_id": "notice-a",
+      "verdict": "SUPPORTED"
+    },
+    {
+      "case_id": "case-service-error-38fe2d4e",
+      "claim": "amount_display = £750.00",
+      "fact_id": "cddc6dc5d05cb4c6",
+      "id": "ledger-cddc6dc5d05cb4c6",
+      "quote": "£750.00",
+      "reason_code": "ELIGIBLE_GROUND",
+      "source_id": "notice-a",
+      "verdict": "SUPPORTED"
+    },
+    {
+      "case_id": "case-service-error-38fe2d4e",
+      "claim": "issue_date = 15 November 2026",
+      "fact_id": "c7237d0851d102b6",
+      "id": "ledger-c7237d0851d102b6",
+      "quote": "Issue date: 15 November 2026",
+      "reason_code": "ELIGIBLE_GROUND",
+      "source_id": "notice-a",
+      "verdict": "SUPPORTED"
+    },
+    {
+      "case_id": "case-service-error-38fe2d4e",
+      "claim": "attempt_at = 29 September 2026 16:42",
+      "fact_id": "47ecc520d88ab51c",
+      "id": "ledger-47ecc520d88ab51c",
+      "quote": "29 September 2026 16:42",
+      "reason_code": "ELIGIBLE_GROUND",
+      "source_id": "attempt-a",
+      "verdict": "SUPPORTED"
+    },
+    {
+      "case_id": "case-service-error-38fe2d4e",
+      "claim": "service_error = true",
+      "fact_id": "d76951ef23e69953",
+      "id": "ledger-d76951ef23e69953",
+      "quote": "Companies House service temporarily unavailable",
+      "reason_code": "ELIGIBLE_GROUND",
+      "source_id": "attempt-a",
+      "verdict": "SUPPORTED"
+    },
+    {
+      "case_id": "case-service-error-38fe2d4e",
+      "claim": "error_code = WF-503",
+      "fact_id": "e8dcc672f6ea2fec",
+      "id": "ledger-e8dcc672f6ea2fec",
+      "quote": "WF-503",
+      "reason_code": "ELIGIBLE_GROUND",
+      "source_id": "attempt-a",
+      "verdict": "SUPPORTED"
+    },
+    {
+      "case_id": "case-service-error-38fe2d4e",
+      "claim": "incident_id = CH-INC-2026-0929",
+      "fact_id": "5178d1c31debd833",
+      "id": "ledger-5178d1c31debd833",
+      "quote": "CH-INC-2026-0929",
+      "reason_code": "ELIGIBLE_GROUND",
+      "source_id": "incident-a",
+      "verdict": "SUPPORTED"
+    },
+    {
+      "case_id": "case-service-error-38fe2d4e",
+      "claim": "incident_window = 15:50-18:10 UTC on 29 September 2026",
+      "fact_id": "84ff330510195316",
+      "id": "ledger-84ff330510195316",
+      "quote": "between 15:50 and 18:10 UTC on 29 September 2026",
+      "reason_code": "ELIGIBLE_GROUND",
+      "source_id": "incident-a",
+      "verdict": "SUPPORTED"
+    },
+    {
+      "case_id": "case-service-error-38fe2d4e",
+      "claim": "delivered_at = 2 October 2026",
+      "fact_id": "869c7ac1ca5d4925",
+      "id": "ledger-869c7ac1ca5d4925",
+      "quote": "delivered on 2 October 2026",
+      "reason_code": "ELIGIBLE_GROUND",
+      "source_id": "delivery-a",
+      "verdict": "SUPPORTED"
+    }
+  ]
+}

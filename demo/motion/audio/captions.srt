@@ -1,0 +1,36 @@
+1
+00:00:00,700 --> 00:00:04,972
+£750 penalty · one initial appeal
+
+2
+00:00:05,800 --> 00:00:09,922
+Every fact source-linked
+
+3
+00:00:10,800 --> 00:00:15,340
+Service error verified inside the window
+
+4
+00:00:16,800 --> 00:00:20,701
+Hardship alone → NO_ELIGIBLE_GROUND
+
+5
+00:00:21,600 --> 00:00:26,279
+Injection blocked · no facts · no disclosure
+
+6
+00:00:27,400 --> 00:00:32,624
+One appeal · one idempotency key
+
+7
+00:00:33,600 --> 00:00:39,916
+Timeout reconciled · no duplicate
+
+8
+00:00:40,200 --> 00:00:44,879
+Verified trace · three cases · one agent
+
+9
+00:00:46,400 --> 00:00:50,835
+An agent that knows when not to act
+

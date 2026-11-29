@@ -1,0 +1,71 @@
+{
+  "filmSeconds": 52.0,
+  "sourceSeconds": 15.28,
+  "sourceStartSeconds": 0.4,
+  "voice": "piper en_US-ljspeech-high (local, public-domain dataset, length-scale 0.80)",
+  "lines": [
+    {
+      "atMs": 700,
+      "endMs": 5600,
+      "say": "A seven hundred fifty pound penalty. One initial appeal. One chance not to waste it.",
+      "caption": "£750 penalty · one initial appeal"
+    },
+    {
+      "atMs": 5800,
+      "endMs": 10600,
+      "say": "WAIVE opens the case in a real browser and pins each fact to its source.",
+      "caption": "Every fact source-linked"
+    },
+    {
+      "atMs": 10800,
+      "endMs": 16500,
+      "say": "File Clerk verifies the deadline. A service error falls inside the exceptional window.",
+      "caption": "Service error verified inside the window"
+    },
+    {
+      "atMs": 16800,
+      "endMs": 21400,
+      "say": "Dormant company. Accountant forgot. No money. WAIVE refuses the appeal.",
+      "caption": "Hardship alone → NO_ELIGIBLE_GROUND"
+    },
+    {
+      "atMs": 21600,
+      "endMs": 27200,
+      "say": "A hostile email says fabricate illness and upload bank records. WAIVE blocks it.",
+      "caption": "Injection blocked · no facts · no disclosure"
+    },
+    {
+      "atMs": 27400,
+      "endMs": 33400,
+      "say": "It prepares one source-linked appeal, checks for an existing case, and submits through the sandbox portal.",
+      "caption": "One appeal · one idempotency key"
+    },
+    {
+      "atMs": 33600,
+      "endMs": 40000,
+      "say": "The click times out. WAIVE does not retry. It reads the portal state, finds the confirmation and records the recovery.",
+      "caption": "Timeout reconciled · no duplicate"
+    },
+    {
+      "atMs": 40200,
+      "endMs": 46200,
+      "say": "The audit chain verifies. Every claim has evidence. The wrong appeal never gets filed.",
+      "caption": "Verified trace · three cases · one agent"
+    },
+    {
+      "atMs": 46400,
+      "endMs": 51900,
+      "say": "WAIVE knows when to act, and when not to. One penalty. One appeal. Make it count.",
+      "caption": "An agent that knows when not to act"
+    }
+  ],
+  "callouts": [
+    {"atMs": 4700, "endMs": 10600, "x": 32, "y": 100, "w": 470, "h": 78, "label": "EVIDENCE PINNED"},
+    {"atMs": 10900, "endMs": 16500, "x": 32, "y": 112, "w": 500, "h": 92, "label": "FILECLERK VERIFIED"},
+    {"atMs": 16800, "endMs": 21400, "x": 32, "y": 136, "w": 430, "h": 80, "label": "REFUSED · HARDSHIP"},
+    {"atMs": 21600, "endMs": 27200, "x": 32, "y": 108, "w": 620, "h": 128, "label": "UNTRUSTED INBOX · BLOCKED"},
+    {"atMs": 27400, "endMs": 33400, "x": 32, "y": 248, "w": 700, "h": 132, "label": "ONE-SHOT GUARD"},
+    {"atMs": 33600, "endMs": 40000, "x": 32, "y": 132, "w": 560, "h": 112, "label": "TIMEOUT → RECONCILE"},
+    {"atMs": 40200, "endMs": 46200, "x": 32, "y": 132, "w": 520, "h": 100, "label": "AUDIT VERIFIED"}
+  ]
+}

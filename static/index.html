@@ -1,0 +1,62 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>WAIVE — One penalty. One appeal. Make it count.</title>
+<link rel="stylesheet" href="/static/styles.css">
+</head>
+<body>
+<header class="topbar">
+  <div class="brand"><span class="mark">W</span><div><strong>WAIVE</strong><small>One penalty. One appeal. Make it count.</small></div></div>
+  <div class="top-actions">
+    <span id="env-badge" class="pill warn">LOCAL SANDBOX · NOT REAL FILING</span>
+    <button id="kill-btn" class="ghost">Kill switch: armed</button>
+    <button id="verify-btn" class="ghost">Verify trace</button>
+  </div>
+</header>
+
+<main class="layout">
+  <section class="panel intake">
+    <div class="panel-head"><span class="step">01</span><h1>Case intake</h1></div>
+    <p class="lede">Choose one penalty. WAIVE investigates, decides and executes only when the evidence supports the appeal.</p>
+    <div id="scenarios" class="scenario-list"></div>
+    <div class="button-row">
+      <button id="authorize-btn" class="secondary" disabled>Authorize one appeal</button>
+      <button id="run-btn" class="primary" disabled>Run agent</button>
+    </div>
+    <button id="auto-btn" class="wide">Run all three demonstration cases</button>
+    <div class="fineprint">No real Companies House submission. No paid model required. No external message is sent.</div>
+  </section>
+
+  <section class="panel workspace">
+    <div class="panel-head"><span class="step">02</span><h2>Agent workspace</h2><span id="state-chip" class="pill">No case</span></div>
+    <div id="pipeline" class="pipeline">
+      <div data-stage="INTAKE"><b>Intake</b><span>Notice + evidence</span></div>
+      <div data-stage="EVIDENCE_PINNED"><b>Pin</b><span>Verbatim evidence</span></div>
+      <div data-stage="VERIFIED"><b>Verify</b><span>Filing history</span></div>
+      <div data-stage="ASSESSED"><b>Decide</b><span>Deterministic rules</span></div>
+      <div data-stage="AUTHORIZED"><b>Authorize</b><span>One-shot key</span></div>
+      <div data-stage="SUBMITTING"><b>Execute</b><span>Browser form</span></div>
+      <div data-stage="DONE"><b>Confirm</b><span>Monitored result</span></div>
+    </div>
+    <div id="decision" class="decision empty">No decision yet. Create a case to begin.</div>
+    <div class="grid-2">
+      <div><h3>Independent verification</h3><pre id="verification" class="codeblock">—</pre></div>
+      <div><h3>Submission record</h3><pre id="submission" class="codeblock">—</pre></div>
+    </div>
+  </section>
+
+  <section class="panel proof">
+    <div class="panel-head"><span class="step">03</span><h2>Proof Ledger</h2><span class="pill">source-linked</span></div>
+    <p class="lede">Every claim links to an original passage. Unsupported claims never enter the appeal.</p>
+    <div id="ledger" class="ledger"></div>
+    <h3>Audit trail</h3>
+    <div id="audit" class="audit"></div>
+  </section>
+</main>
+
+<div id="toast" class="toast"></div>
+<script src="/static/app.js"></script>
+</body>
+</html>
