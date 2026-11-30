@@ -8,7 +8,7 @@ The opening deliberately earns attention before naming the product: **situation 
 
 | # | Time | Purpose | F | M / camera | Narration beat | Proof on screen |
 |---|---|---|---|---|---|---|
-| 1 | 00:00–00:14 | **The situation, made personal** | Workspace intake plate | HUD reads `A DIRECTOR'S LETTER`; giant `£750`, `ONE APPEAL`, `No second chance.`; slow push 1.08→1.04 | "It's an ordinary Tuesday. A letter arrives. Your company filed late. The penalty is £750." | Scenario amount from `source/manifest.json` |
+| 1 | 00:00–00:14 | **The situation, made personal** | Workspace intake plate | HUD reads `A DIRECTOR'S LETTER`; giant `£750`, `ONE APPEAL`, `One initial appeal.`; slow push 1.08→1.04 | "It's an ordinary Tuesday. A letter arrives. Your company filed late. The penalty is £750." | Scenario amount from `source/manifest.json` |
 | 2 | 00:14–00:30 | **The problem** | Case B director statement | `WHAT EVERYONE SAYS` → `DORMANT COMPANY / ACCOUNTANT FORGOT / HARDSHIP` → red `NO_ELIGIBLE_GROUND` slam; `0 BROWSER ACTIONS` | "You get one initial appeal. One. The instinct is to explain. None of those is an eligible ground by itself." | Verbatim statement; Case B reason code |
 | 3 | 00:30–00:44 | **Why it matters, then the project** | Case A ledger | `WHERE WAIVE COMES IN` → `NOT A LETTER WRITER. An evidence and decision agent.` | "A persuasive letter can spend the only real chance you have. That is the problem WAIVE exists to solve." | HUD switches to WAIVE at 30 s; no example before this point |
 

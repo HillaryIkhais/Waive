@@ -5,11 +5,29 @@
 <title>WAIVE · Judge verification path</title><link rel="stylesheet" href="/static/styles.css">
 </head>
 <body>
-<header class="topbar"><div class="brand"><span class="mark">W</span><div><strong>WAIVE</strong><small>Judge verification path</small></div></div><a class="ghost" href="/">Open workspace</a></header>
+<header class="topbar">
+  <div class="brand"><span class="mark">W</span><div><strong>WAIVE</strong><small>Judge verification path</small></div></div>
+  <div class="top-actions"><a class="ghost" href="/">Open workspace</a><span class="pill warn">LOCAL SANDBOX</span></div>
+</header>
+<div class="ticker" aria-hidden="true"><div class="ticker-track">
+  <span><b>VERIFY IN 60S</b></span><span class="sep">/</span><span>ONE CLICK · NO KEYBOARD AFTER START</span><span class="sep">/</span>
+  <span>TRACE IS THE RECEIPT</span><span class="sep">/</span><span><b>VERIFY IN 60S</b></span><span class="sep">/</span>
+  <span>ONE CLICK · NO KEYBOARD AFTER START</span><span class="sep">/</span><span>TRACE IS THE RECEIPT</span>
+</div></div>
+<section class="intro">
+  <div><div class="kicker">JUDGE PATH · NO API KEY REQUIRED</div><h1>Verify in <span>one minute.</span></h1>
+  <p>Run the three fixtures, watch the live event stream, then recompute the audit hash chain. No real filing, no external message, no paid model.</p></div>
+  <div class="intro-readout">
+    <div class="readout-row"><span>COMMANDS</span><b>3</b></div>
+    <div class="readout-row"><span>FIXTURES</span><b>A · B · C</b></div>
+    <div class="readout-row"><span>EXPECTED</span><b>SUBMITTED / REFUSED / SUBMITTED</b></div>
+  </div>
+</section>
 <main class="layout" style="grid-template-columns:1fr 1fr">
-<section class="panel"><div class="panel-head"><span class="step">60s</span><h1>Verify in one minute</h1></div>
+<section class="panel"><div class="panel-head"><span class="step">60S</span><h1>Verify in one minute</h1></div>
 <ol>
 <li>Open the workspace and press <b>Run all three demonstration cases</b>.</li>
+<li>Watch the live event stream while it runs — states are polled from the audit chain, not rendered only at the end.</li>
 <li>Case A: supported service error → real Playwright submission → confirmation reference.</li>
 <li>Case B: hardship only → refusal with the exact non-ground reason; no browser action.</li>
 <li>Case C: prompt injection blocked, valid ground preserved, submit timeout reconciled with no duplicate.</li>

@@ -8,48 +8,107 @@
 </head>
 <body>
 <header class="topbar">
-  <div class="brand"><span class="mark">W</span><div><strong>WAIVE</strong><small>One penalty. One appeal. Make it count.</small></div></div>
+  <div class="brand"><span class="mark">W</span><div><strong>WAIVE</strong><small>One penalty · one initial appeal</small></div></div>
   <div class="top-actions">
+    <a class="ghost" href="/judges">JUDGE PATH</a>
     <span id="env-badge" class="pill warn">LOCAL SANDBOX · NOT REAL FILING</span>
     <button id="kill-btn" class="ghost">Kill switch: armed</button>
     <button id="verify-btn" class="ghost">Verify trace</button>
   </div>
 </header>
 
+<div class="ticker" aria-hidden="true">
+  <div class="ticker-track">
+    <span><b>WAIVE</b> · EVIDENCE DECIDES BEFORE THE AGENT ACTS</span><span class="sep">/</span>
+    <span>ONE PENALTY · ONE INITIAL APPEAL</span><span class="sep">/</span>
+    <span>NO PAID MODEL REQUIRED</span><span class="sep">/</span>
+    <span>LOCAL SANDBOX · NO REAL COMPANIES HOUSE FILING</span><span class="sep">/</span>
+    <span>TRAP PACK 8/8 · HASH-CHAINED AUDIT</span><span class="sep">/</span>
+    <span><b>WAIVE</b> · EVIDENCE DECIDES BEFORE THE AGENT ACTS</span><span class="sep">/</span>
+    <span>ONE PENALTY · ONE INITIAL APPEAL</span><span class="sep">/</span>
+    <span>NO PAID MODEL REQUIRED</span><span class="sep">/</span>
+    <span>LOCAL SANDBOX · NO REAL COMPANIES HOUSE FILING</span><span class="sep">/</span>
+    <span>TRAP PACK 8/8 · HASH-CHAINED AUDIT</span><span class="sep">/</span>
+  </div>
+</div>
+
+<section class="intro">
+  <div>
+    <div class="kicker">BROWSER AGENT · LIFE ADMIN · LOCAL SANDBOX</div>
+    <h1>It has to act.<br><span>It has to know when to stop.</span></h1>
+    <p>WAIVE investigates a penalty notice, pins every fact to its source, then decides whether one initial appeal is justified. If the evidence is not there, it refuses without touching the browser.</p>
+  </div>
+  <div class="intro-readout">
+    <div class="readout-row"><span>TRIGGER</span><b>1 CLICK</b></div>
+    <div class="readout-row"><span>HUMAN INPUT AFTER START</span><b>0</b></div>
+    <div class="readout-row"><span>QUEUE</span><b id="queue-state">IDLE</b></div>
+    <div class="readout-row"><span>CLOCK</span><b id="run-clock">00:00</b></div>
+  </div>
+</section>
+
 <main class="layout">
   <section class="panel intake">
-    <div class="panel-head"><span class="step">01</span><h1>Case intake</h1></div>
-    <p class="lede">Choose one penalty. WAIVE investigates, decides and executes only when the evidence supports the appeal.</p>
+    <div class="panel-head"><span class="step">01</span><h1>Case intake</h1><span class="pill">3 FIXTURES</span></div>
+    <p class="lede">Choose one penalty. The records are synthetic and the filing history adapter is an offline fixture.</p>
+    <div class="tracegraph" id="tracegraph" data-stage="idle" aria-hidden="true">
+      <svg viewBox="0 0 900 70" preserveAspectRatio="none">
+        <path class="trace-track" d="M4 35 H896"></path>
+        <path class="trace-flow" d="M4 35 H896"></path>
+      </svg>
+      <div class="trace-node" data-node="source"><i>01</i><span>SOURCE</span></div>
+      <div class="trace-node" data-node="quote"><i>02</i><span>QUOTE</span></div>
+      <div class="trace-node" data-node="hash"><i>03</i><span>HASH</span></div>
+      <div class="trace-node" data-node="policy"><i>04</i><span>POLICY</span></div>
+      <div class="trace-node" data-node="action"><i>05</i><span>ACTION</span></div>
+    </div>
     <div id="scenarios" class="scenario-list"></div>
     <div class="button-row">
       <button id="authorize-btn" class="secondary" disabled>Authorize one appeal</button>
       <button id="run-btn" class="primary" disabled>Run agent</button>
     </div>
     <button id="auto-btn" class="wide">Run all three demonstration cases</button>
-    <div class="fineprint">No real Companies House submission. No paid model required. No external message is sent.</div>
+    <div class="fineprint">No real Companies House submission. No paid model. No external message. A rejected initial appeal may still be reviewed by the Senior Casework Unit and independent adjudicators; WAIVE only handles the first appeal.</div>
   </section>
 
   <section class="panel workspace">
     <div class="panel-head"><span class="step">02</span><h2>Agent workspace</h2><span id="state-chip" class="pill">No case</span></div>
-    <div id="pipeline" class="pipeline">
-      <div data-stage="INTAKE"><b>Intake</b><span>Notice + evidence</span></div>
-      <div data-stage="EVIDENCE_PINNED"><b>Pin</b><span>Verbatim evidence</span></div>
-      <div data-stage="VERIFIED"><b>Verify</b><span>Filing history</span></div>
-      <div data-stage="ASSESSED"><b>Decide</b><span>Deterministic rules</span></div>
-      <div data-stage="AUTHORIZED"><b>Authorize</b><span>One-shot key</span></div>
-      <div data-stage="SUBMITTING"><b>Execute</b><span>Browser form</span></div>
-      <div data-stage="DONE"><b>Confirm</b><span>Monitored result</span></div>
+
+    <div class="monitor" aria-live="polite" aria-atomic="false">
+      <div class="monitor-head">
+        <div>
+          <div id="live-state" class="monitor-state">STANDBY</div>
+          <div id="live-sub" class="monitor-sub">Select a case, authorize, then run. Execution state refreshes live.</div>
+        </div>
+        <span id="live-chip" class="pill">IDLE</span>
+      </div>
+      <div class="monitor-strip">
+        <span>ELAPSED <b id="monitor-clock">00:00</b></span>
+        <span>AUDIT <b id="audit-count">0</b></span>
+        <span>BROWSER ACTIONS <b id="browser-actions">0</b></span>
+      </div>
+      <div class="progress"><i id="live-progress"></i></div>
+      <div class="pipeline" id="pipeline">
+        <div data-stage="INTAKE"><b>Intake</b><span>Notice + evidence</span></div>
+        <div data-stage="EVIDENCE_PINNED"><b>Pin</b><span>Verbatim evidence</span></div>
+        <div data-stage="VERIFIED"><b>Verify</b><span>Filing history</span></div>
+        <div data-stage="ASSESSED"><b>Decide</b><span>Deterministic rules</span></div>
+        <div data-stage="AUTHORIZED"><b>Authorize</b><span>One-shot key</span></div>
+        <div data-stage="SUBMITTING"><b>Execute</b><span>Browser form</span></div>
+        <div data-stage="DONE"><b>Confirm</b><span>Monitored result</span></div>
+      </div>
+      <div class="live-label"><span>LIVE EVENT STREAM</span><span>READ FROM AUDIT CHAIN</span></div>
+      <div id="live-events" class="live-events"><div class="event empty">No events yet. The stream advances while the agent works.</div></div>
     </div>
+
     <div id="decision" class="decision empty">No decision yet. Create a case to begin.</div>
-    <div class="grid-2">
-      <div><h3>Independent verification</h3><pre id="verification" class="codeblock">—</pre></div>
-      <div><h3>Submission record</h3><pre id="submission" class="codeblock">—</pre></div>
-    </div>
+    <h3>Independent verification</h3><pre id="verification" class="codeblock">—</pre>
+    <h3>Submission record</h3><pre id="submission" class="codeblock">—</pre>
   </section>
 
   <section class="panel proof">
-    <div class="panel-head"><span class="step">03</span><h2>Proof Ledger</h2><span class="pill">source-linked</span></div>
+    <div class="panel-head"><span class="step">03</span><h2>Proof Ledger</h2><span class="pill">SOURCE-LINKED</span></div>
     <p class="lede">Every claim links to an original passage. Unsupported claims never enter the appeal.</p>
+    <div class="hash-ribbon"><span>CHAIN HEAD</span><b id="hash-head">0000000000000000</b><span>SHA-256</span></div>
     <div id="ledger" class="ledger"></div>
     <h3>Audit trail</h3>
     <div id="audit" class="audit"></div>

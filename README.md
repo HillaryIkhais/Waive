@@ -42,6 +42,10 @@ python -m waive serve
 
 Press **Run all three demonstration cases**, then **Verify trace**. A judge-facing verification page is at `http://127.0.0.1:8765/judges`.
 
+The workspace is a **live execution monitor**, not a results screen: while an agent runs,
+the UI polls case state, advances the pipeline, streams audit events and updates the
+audit hash head. Its graphic system is documented in [`docs/UI_DESIGN.md`](docs/UI_DESIGN.md).
+
 ---
 
 ## Demo film

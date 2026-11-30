@@ -14,6 +14,9 @@ NON_GROUND_KEYS: tuple[str, ...] = (
     "amount_dispute",
 )
 
+# WAIVE heuristic, not a statutory Companies House cutoff: an unforeseen event
+# in this final stretch is treated as "at a critical time". Judges can inspect
+# and change this threshold; the policy engine never presents it as law.
 MAX_DAYS_NEAR_DEADLINE = 14
 
 
@@ -165,7 +168,7 @@ class PolicyEngine:
                 reason_code=ReasonCode.NO_ELIGIBLE_GROUND,
                 reason=(
                     f"The documented service error occurred {days_before} day(s) before the "
-                    "deadline, outside the exceptional-circumstances window used by WAIVE."
+                    "deadline, outside WAIVE's 14-day critical-time heuristic (not a statutory cutoff)."
                 ),
                 checks=tuple(checks),
                 rejected_fact_ids=tuple(rejected),
@@ -204,7 +207,7 @@ class PolicyEngine:
                 verdict=Verdict.NOT_SUPPORTED,
                 ground=ground,
                 reason_code=ReasonCode.NO_ELIGIBLE_GROUND,
-                reason=f"The documented event occurred {days_before} day(s) before the deadline, outside WAIVE's accepted window.",
+                reason=f"The documented event occurred {days_before} day(s) before the deadline, outside WAIVE's 14-day critical-time heuristic (not a statutory cutoff).",
                 checks=tuple(checks),
                 rejected_fact_ids=tuple(rejected),
             )
